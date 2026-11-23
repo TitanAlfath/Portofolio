@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'admin' ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isUnderLimit(maxSizeMB) {
+      return request.resource.size < maxSizeMB * 1024 * 1024;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|svg\\+xml)');
+    }
+
+    function isPdf() {
+      return request.resource.contentType.matches('application/pdf');
+    }
+
+    // Public Assets: readable by anyone, writable only by verified admin
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && (
+        (isImage() && isUnderLimit(5)) ||
+        (isPdf() && isUnderLimit(10))
+      );
+    }
+
+    // Admin Private Storage
+    match /admin/{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
