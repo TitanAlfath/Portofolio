@@ -83,17 +83,10 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        {/* Hero Body with Giant Background Typography & 3D Layered Composition */}
+        {/* Hero Body with Editorial Layout & Warm Ambient Glow */}
         <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
           
-          {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO") */}
-          <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-            <span className="font-display text-[23vw] sm:text-[21vw] lg:text-[240px] font-black uppercase tracking-tight text-[#C2410C] sm:text-[#EA580C] opacity-90 leading-none select-none text-center whitespace-nowrap transform scale-y-110 drop-shadow-[0_0_50px_rgba(234,88,12,0.3)]">
-              PORTFOLIO
-            </span>
-          </div>
-
-          {/* LAYER 1: THREE-COLUMN EDITORIAL CONTENT (Left Bio, Center Cutout Portrait, Right Stats) */}
+          {/* THREE-COLUMN EDITORIAL CONTENT (Left Bio, Center Cutout Portrait, Right Stats) */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end flex-1">
             
             {/* Left Column: Greeting, Big Stacked Name, Headline, Bio, Badge */}

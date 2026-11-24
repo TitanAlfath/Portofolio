@@ -131,13 +131,6 @@ export const AdminProfileSettingsPage: React.FC = () => {
             <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#070709] border border-neutral-800 relative overflow-hidden min-h-[220px]">
               {/* Simulated Ambient Orange Glow Backdrop */}
               <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(234,88,12,0.35)_0%,_transparent_70%)]" />
-              
-              {/* Giant "PORTFOLIO" Preview Backing (Orange) */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-                <span className="font-display text-6xl font-black uppercase text-[#C2410C]/60 tracking-tight leading-none scale-y-110">
-                  PORTFOLIO
-                </span>
-              </div>
 
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 absolute top-2.5 left-3 z-20">
                 Live Hero Preview (Poster Style)
