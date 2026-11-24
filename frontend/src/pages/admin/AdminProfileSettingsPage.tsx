@@ -138,24 +138,27 @@ export const AdminProfileSettingsPage: React.FC = () => {
 
               {profile.avatarUrl ? (
                 <div className="relative flex items-end justify-center w-full z-10">
+                  {/* Primary sharp photo with smooth feathered bottom */}
                   <img
                     src={profile.avatarUrl}
                     alt="Preview PNG"
                     style={{
-                      maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                      maskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
                     }}
                     className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_25px_rgba(234,88,12,0.35)]"
                   />
-                  {/* Bottom feathering blur & fade overlay */}
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-10 pointer-events-none backdrop-blur-[2px] z-20"
+                  {/* Soft blurred bottom fade on the photo itself — ZERO side frames / boxes */}
+                  <img
+                    src={profile.avatarUrl}
+                    alt=""
+                    aria-hidden="true"
                     style={{
-                      maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 40%, black 100%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 40%, black 100%)',
+                      maskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
                     }}
+                    className="absolute inset-0 w-full h-full object-contain filter blur-[5px] pointer-events-none select-none opacity-90"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent pointer-events-none z-20" />
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center p-4 relative z-10 text-neutral-500 space-y-2">

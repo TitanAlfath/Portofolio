@@ -142,25 +142,27 @@ export const HomePage: React.FC = () => {
               >
                 {profile?.avatarUrl ? (
                   <div className="relative flex items-end justify-center">
+                    {/* Primary sharp photo with smooth feathered bottom */}
                     <img
                       src={profile.avatarUrl}
                       alt={profile.fullName || 'Titan Alfatah'}
                       style={{
-                        maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                        maskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
                       }}
                       className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain filter drop-shadow-[0_20px_45px_rgba(234,88,12,0.35)] transition-all duration-300"
                     />
-                    {/* Soft progressive backdrop-blur overlay to feather the bottom edge */}
-                    <div
-                      className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none backdrop-blur-[3px]"
+                    {/* Soft blurred bottom fade on the photo itself — ZERO side frames / boxes */}
+                    <img
+                      src={profile.avatarUrl}
+                      alt=""
+                      aria-hidden="true"
                       style={{
-                        maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
+                        maskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
                       }}
+                      className="absolute inset-0 w-full h-full object-contain filter blur-[8px] pointer-events-none select-none opacity-90"
                     />
-                    {/* Soft dark bottom fade seamlessly into the hero card base */}
-                    <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-[#070709] via-[#070709]/75 to-transparent pointer-events-none" />
                   </div>
                 ) : (
                   /* Pure Cutout Silhouette with Feathered Bottom */
