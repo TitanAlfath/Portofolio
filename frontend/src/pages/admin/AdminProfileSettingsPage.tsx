@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Save, CheckCircle2, Upload, Image as ImageIcon, Trash2 } from 'lucide-react';
-import { api } from '../../services/api.js';
+import { api, DEFAULT_FALLBACK_PROFILE } from '../../services/api.js';
 import { UserProfile } from '../../types/index.js';
 
 export const AdminProfileSettingsPage: React.FC = () => {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
 
@@ -12,9 +12,11 @@ export const AdminProfileSettingsPage: React.FC = () => {
     async function load() {
       try {
         const data = await api.getProfile();
-        setProfile(data);
+        if (data) {
+          setProfile(data);
+        }
       } catch (err) {
-        console.error(err);
+        console.warn('Loading profile fallback:', err);
       } finally {
         setLoading(false);
       }
@@ -24,7 +26,6 @@ export const AdminProfileSettingsPage: React.FC = () => {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!profile) return;
     try {
       await api.updateProfile(profile);
       setSaved(true);
@@ -45,20 +46,10 @@ export const AdminProfileSettingsPage: React.FC = () => {
     const reader = new FileReader();
     reader.onloadend = () => {
       const base64String = reader.result as string;
-      if (profile) {
-        setProfile({ ...profile, avatarUrl: base64String });
-      }
+      setProfile((prev) => ({ ...prev, avatarUrl: base64String }));
     };
     reader.readAsDataURL(file);
   };
-
-  if (loading || !profile) {
-    return (
-      <div className="py-20 text-center font-mono text-xs text-neutral-500">
-        Memuat pengaturan profil...
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8 max-w-4xl">
@@ -202,9 +193,9 @@ export const AdminProfileSettingsPage: React.FC = () => {
             <label className="text-neutral-300 font-medium">Paragraf Utama (About)</label>
             <textarea
               rows={3}
-              value={profile.aboutParagraphs[0] || ''}
+              value={profile.aboutParagraphs?.[0] || ''}
               onChange={(e) => {
-                const arr = [...profile.aboutParagraphs];
+                const arr = [...(profile.aboutParagraphs || [''])];
                 arr[0] = e.target.value;
                 setProfile({ ...profile, aboutParagraphs: arr });
               }}
@@ -223,7 +214,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
               <label className="text-neutral-300 font-medium">GitHub Profile URL</label>
               <input
                 type="text"
-                value={profile.socialLinks.github || ''}
+                value={profile.socialLinks?.github || ''}
                 onChange={(e) => setProfile({ ...profile, socialLinks: { ...profile.socialLinks, github: e.target.value } })}
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-800 bg-[#08080A] text-white focus:outline-none focus:border-orange-500 transition-colors"
               />
@@ -232,7 +223,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
               <label className="text-neutral-300 font-medium">LinkedIn Profile URL</label>
               <input
                 type="text"
-                value={profile.socialLinks.linkedin || ''}
+                value={profile.socialLinks?.linkedin || ''}
                 onChange={(e) => setProfile({ ...profile, socialLinks: { ...profile.socialLinks, linkedin: e.target.value } })}
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-800 bg-[#08080A] text-white focus:outline-none focus:border-orange-500 transition-colors"
               />
@@ -241,7 +232,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
               <label className="text-neutral-300 font-medium">Email Kontak Publik</label>
               <input
                 type="email"
-                value={profile.socialLinks.email || ''}
+                value={profile.socialLinks?.email || ''}
                 onChange={(e) => setProfile({ ...profile, socialLinks: { ...profile.socialLinks, email: e.target.value } })}
                 placeholder="contact@titanalfatah.com"
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-800 bg-[#08080A] text-white focus:outline-none focus:border-orange-500 transition-colors"

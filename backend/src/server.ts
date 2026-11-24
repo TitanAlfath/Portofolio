@@ -50,9 +50,9 @@ app.use(
   })
 );
 
-// Body Parsing with safe limit to prevent DoS payload attacks
-app.use(express.json({ limit: '2mb' }));
-app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+// Body Parsing with safe limit to support PNG images & large payloads
+app.use(express.json({ limit: '20mb' }));
+app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
 // Global Rate Limiter
 app.use('/api/', globalLimiter);

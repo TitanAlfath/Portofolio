@@ -6,10 +6,11 @@ import { Project, UserProfile } from '../types/index.js';
 import { PillButton } from '../components/common/PillButton.js';
 import { Navbar } from '../components/common/Navbar.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { DEFAULT_FALLBACK_PROFILE } from '../services/api.js';
 
 export const HomePage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
   const { isAdmin } = useAuth();
 
