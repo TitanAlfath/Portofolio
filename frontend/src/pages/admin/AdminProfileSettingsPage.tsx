@@ -132,11 +132,28 @@ export const AdminProfileSettingsPage: React.FC = () => {
               {/* Simulated Ambient Orange Glow Backdrop */}
               <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(234,88,12,0.35)_0%,_transparent_70%)]" />
               
-              {/* Giant "PORTFOLIO" Preview Backing (Rengkat & Oranye) */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-                <span className="font-portfolio text-6xl font-black uppercase text-[#C2410C]/65 tracking-[-0.055em] leading-none">
-                  PORTFOLIO
-                </span>
+              {/* Giant "PORTFOLIO" Preview Backing (Full width, never cut off) */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 px-2">
+                <svg
+                  viewBox="0 0 1000 170"
+                  className="w-full h-auto max-h-[120px] select-none"
+                  preserveAspectRatio="xMidYMid meet"
+                  aria-hidden="true"
+                >
+                  <text
+                    x="50%"
+                    y="75%"
+                    textAnchor="middle"
+                    fontFamily="'Bebas Neue', 'Anton', 'Impact', sans-serif"
+                    fontSize="160"
+                    fontWeight="900"
+                    letterSpacing="-2"
+                    fill="#C2410C"
+                    className="opacity-60"
+                  >
+                    PORTFOLIO
+                  </text>
+                </svg>
               </div>
 
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 absolute top-2.5 left-3 z-20">

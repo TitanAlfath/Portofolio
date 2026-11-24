@@ -86,11 +86,34 @@ export const HomePage: React.FC = () => {
         {/* Hero Body with Giant Background Typography & 3D Layered Composition */}
         <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
           
-          {/* LAYER 0: GIANT BACKGROUND TIGHT CONDENSED TYPOGRAPHY ("PORTFOLIO" - RENGKAT & ORANYE) */}
-          <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-            <span className="font-portfolio text-[22vw] sm:text-[20vw] lg:text-[225px] font-black uppercase tracking-[-0.055em] text-[#C2410C] sm:text-[#EA580C] opacity-90 leading-none select-none text-center whitespace-nowrap drop-shadow-[0_0_55px_rgba(234,88,12,0.35)]">
-              PORTFOLIO
-            </span>
+          {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO" - FULL WIDTH, NEVER CUT OFF) */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none z-0 px-2 sm:px-6">
+            <svg
+              viewBox="0 0 1000 170"
+              className="w-full h-auto max-h-[170px] sm:max-h-[220px] md:max-h-[260px] select-none"
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="portfolioOrangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#EA580C" />
+                  <stop offset="100%" stopColor="#9A3412" />
+                </linearGradient>
+              </defs>
+              <text
+                x="50%"
+                y="75%"
+                textAnchor="middle"
+                fontFamily="'Bebas Neue', 'Anton', 'Impact', sans-serif"
+                fontSize="160"
+                fontWeight="900"
+                letterSpacing="-2"
+                fill="url(#portfolioOrangeGrad)"
+                className="opacity-90 drop-shadow-[0_0_50px_rgba(234,88,12,0.4)]"
+              >
+                PORTFOLIO
+              </text>
+            </svg>
           </div>
 
           {/* LAYER 1: THREE-COLUMN EDITORIAL CONTENT (Left Bio, Center Cutout Portrait, Right Stats) */}
