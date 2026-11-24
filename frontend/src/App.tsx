@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './hooks/useAuth.js';
 import { ThemeProvider } from './hooks/useTheme.js';
+import { ErrorBoundary } from './components/common/ErrorBoundary.js';
 
 // Layouts
 import { PublicLayout } from './layouts/PublicLayout.js';
@@ -34,47 +35,49 @@ import { AdminProfileSettingsPage } from './pages/admin/AdminProfileSettingsPage
 
 export function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            {/* Public Section */}
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/experience" element={<ExperiencePage />} />
-              <Route path="/achievements" element={<AchievementsPage />} />
-              <Route path="/journal" element={<JournalPage />} />
-              <Route path="/journal/:slug" element={<ArticleDetailPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-            </Route>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Public Section */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/experience" element={<ExperiencePage />} />
+                <Route path="/achievements" element={<AchievementsPage />} />
+                <Route path="/journal" element={<JournalPage />} />
+                <Route path="/journal/:slug" element={<ArticleDetailPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+              </Route>
 
-            {/* Admin Login Portal */}
-            <Route path="/admin/login" element={<AdminLoginPage />} />
+              {/* Admin Login Portal */}
+              <Route path="/admin/login" element={<AdminLoginPage />} />
 
-            {/* Secured Admin CMS */}
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardPage />} />
-              <Route path="projects" element={<AdminProjectsPage />} />
-              <Route path="experiences" element={<AdminExperiencesPage />} />
-              <Route path="organizations" element={<AdminOrganizationsPage />} />
-              <Route path="certificates" element={<AdminCertificatesPage />} />
-              <Route path="achievements" element={<AdminAchievementsPage />} />
-              <Route path="articles" element={<AdminArticlesPage />} />
-              <Route path="gallery" element={<AdminGalleryPage />} />
-              <Route path="messages" element={<AdminMessagesPage />} />
-              <Route path="settings" element={<AdminProfileSettingsPage />} />
-            </Route>
+              {/* Secured Admin CMS */}
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="projects" element={<AdminProjectsPage />} />
+                <Route path="experiences" element={<AdminExperiencesPage />} />
+                <Route path="organizations" element={<AdminOrganizationsPage />} />
+                <Route path="certificates" element={<AdminCertificatesPage />} />
+                <Route path="achievements" element={<AdminAchievementsPage />} />
+                <Route path="articles" element={<AdminArticlesPage />} />
+                <Route path="gallery" element={<AdminGalleryPage />} />
+                <Route path="messages" element={<AdminMessagesPage />} />
+                <Route path="settings" element={<AdminProfileSettingsPage />} />
+              </Route>
 
-            {/* Catch-all redirect */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+              {/* Catch-all redirect */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
 

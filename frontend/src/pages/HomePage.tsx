@@ -35,6 +35,8 @@ export const HomePage: React.FC = () => {
     loadData();
   }, []);
 
+  const userProfile = profile && typeof profile === 'object' && profile.fullName ? profile : DEFAULT_FALLBACK_PROFILE;
+
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* 1. HERO POSTER CONTAINER (EDITORIAL MAGAZINE STYLE WITH GIANT BACKGROUND "PORTFOLIO") */}
@@ -58,7 +60,9 @@ export const HomePage: React.FC = () => {
           <nav className="hidden md:flex items-center gap-7 text-xs sm:text-sm text-neutral-300">
             {NAV_ITEMS.map((item) => {
               const active = location.pathname === item.path;
-              return (
+              const userProfile = profile && typeof profile === 'object' && profile.fullName ? profile : DEFAULT_FALLBACK_PROFILE;
+
+  return (
                 <Link
                   key={item.path}
                   to={item.path}
@@ -101,8 +105,8 @@ export const HomePage: React.FC = () => {
                   Hello, I'm
                 </span>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[0.92]">
-                  {profile.fullName ? (
-                    profile.fullName.split(' ').map((word, i) => (
+                  {userProfile.fullName ? (
+                    userProfile.fullName.split(' ').map((word, i) => (
                       <span key={i} className="block">{word}</span>
                     ))
                   ) : (
@@ -116,10 +120,10 @@ export const HomePage: React.FC = () => {
 
               <div className="space-y-2">
                 <p className="text-xs sm:text-sm font-bold text-orange-500 uppercase tracking-wider font-mono">
-                  {profile.title || 'SOFTWARE ARCHITECT & UI/UX CREATOR'}
+                  {userProfile.title || 'SOFTWARE ARCHITECT & UI/UX CREATOR'}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xs font-normal">
-                  {profile.bioHeadline || 'I design and build stylish, user-focused web architectures and systems that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.'}
+                  {userProfile.bioHeadline || 'I design and build stylish, user-focused web architectures and systems that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.'}
                 </p>
               </div>
 
@@ -140,12 +144,12 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.15 }}
                 className="relative flex items-end justify-center w-full"
               >
-                {profile?.avatarUrl ? (
+                {userProfile.avatarUrl ? (
                   <div className="relative flex items-end justify-center">
                     {/* Primary sharp photo with smooth feathered bottom */}
                     <img
-                      src={profile.avatarUrl}
-                      alt={profile.fullName || 'Titan Alfatah'}
+                      src={userProfile.avatarUrl}
+                      alt={userProfile.fullName || 'Titan Alfatah'}
                       style={{
                         maskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
                         WebkitMaskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
@@ -154,7 +158,7 @@ export const HomePage: React.FC = () => {
                     />
                     {/* Soft blurred bottom fade on the photo itself — ZERO side frames / boxes */}
                     <img
-                      src={profile.avatarUrl}
+                      src={userProfile.avatarUrl}
                       alt=""
                       aria-hidden="true"
                       style={{
