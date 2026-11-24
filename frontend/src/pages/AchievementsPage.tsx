@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Trophy, ExternalLink, Calendar, CheckCircle2 } from 'lucide-react';
+import { Award, Trophy, ExternalLink } from 'lucide-react';
 import { api } from '../services/api.js';
 import { Certificate, Achievement } from '../types/index.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
@@ -30,13 +30,13 @@ export const AchievementsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-24 max-w-5xl mx-auto">
+    <div className="space-y-16 sm:space-y-24 max-w-5xl mx-auto">
       {/* 1. Sertifikasi Resmi Terverifikasi */}
       <section className="space-y-8">
         <SectionHeading
-          kicker="Kredensial Resmi"
-          title="Sertifikasi Profesional"
-          subtitle="Sertifikasi berstandar industri internasional yang menguji kompetensi cloud, arsitektur, dan keamanan."
+          kicker="Kredensial Profesional"
+          title="Sertifikasi Resmi Terverifikasi"
+          subtitle="Sertifikasi berstandar industri internasional yang memvalidasi kompetensi di bidang arsitektur cloud, keamanan, dan kehandalan infrastruktur."
         />
 
         {loading ? (
@@ -49,10 +49,10 @@ export const AchievementsPage: React.FC = () => {
             {certificates.map((cert) => (
               <div
                 key={cert.id}
-                className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] space-y-4 hover:border-slate-400 dark:hover:border-slate-700 transition-colors"
+                className="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] space-y-4 hover:border-slate-400 dark:hover:border-slate-700 transition-all duration-200 shadow-xs"
               >
                 <div className="flex items-start justify-between">
-                  <div className="p-2.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
+                  <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
                     <Award className="w-5 h-5" />
                   </div>
                   <Badge variant="outline">{cert.issueDate}</Badge>
@@ -69,7 +69,7 @@ export const AchievementsPage: React.FC = () => {
 
                 {cert.credentialId && (
                   <p className="text-[11px] font-mono text-slate-500">
-                    ID: {cert.credentialId}
+                    Credential ID: {cert.credentialId}
                   </p>
                 )}
 
@@ -90,7 +90,7 @@ export const AchievementsPage: React.FC = () => {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-mono text-slate-900 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center gap-1.5"
+                      className="text-xs font-mono text-slate-900 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center gap-1.5 font-semibold"
                     >
                       <span>Verifikasi Kredensial Resmi</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -106,24 +106,24 @@ export const AchievementsPage: React.FC = () => {
       {/* 2. Penghargaan & Kompetisi */}
       <section className="space-y-8">
         <SectionHeading
-          kicker="Rekognisi Kompetitif"
-          title="Penghargaan & Prestasi"
-          subtitle="Pencapaian dalam kompetisi hackathon nasional, olimpiade riset, dan penghargaan kehormatan."
+          kicker="Rekognisi Kejuaraan"
+          title="Penghargaan & Kompetisi Nasional"
+          subtitle="Pencapaian dalam kompetisi hackathon nasional, desain arsitektur terbaik, dan penghargaan riset."
         />
 
         <div className="space-y-6">
           {achievements.map((ach) => (
             <div
               key={ach.id}
-              className="p-6 md:p-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] space-y-4"
+              className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] space-y-4 shadow-xs"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5">
+                  <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 shrink-0">
                     <Trophy className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                       {ach.title}
                     </h3>
                     <p className="text-xs font-mono text-slate-500">
@@ -138,7 +138,7 @@ export const AchievementsPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {ach.description}
               </p>
             </div>
