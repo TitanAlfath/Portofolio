@@ -152,6 +152,7 @@ export interface UserProfile {
     toolsAndMethods: string[];
   };
   interests: string[];
+  avatarUrl?: string;
   socialLinks: {
     github?: string;
     linkedin?: string;

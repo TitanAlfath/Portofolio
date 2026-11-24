@@ -54,9 +54,10 @@ const DEFAULT_PROFILE: UserProfile = {
     github: "https://github.com/titanalfatah",
     linkedin: "https://linkedin.com/in/titanalfatah",
     twitter: "https://twitter.com/titanalfatah",
-    email: "titan.alfatah@example.com",
+    email: "contact@titanalfatah.com",
     resumeUrl: "#"
   },
+  avatarUrl: "",
   maintenanceMode: false,
   updatedAt: new Date().toISOString()
 };

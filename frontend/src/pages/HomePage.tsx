@@ -1,58 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Layers, ShieldCheck, Cpu } from 'lucide-react';
+import { ArrowRight, Plus, Terminal } from 'lucide-react';
 import { api } from '../services/api.js';
-import { Project } from '../types/index.js';
+import { Project, UserProfile } from '../types/index.js';
 import { PillButton } from '../components/common/PillButton.js';
 import { Navbar } from '../components/common/Navbar.js';
+import { useAuth } from '../hooks/useAuth.js';
 
 export const HomePage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const { isAdmin } = useAuth();
 
   useEffect(() => {
-    async function loadProjects() {
+    async function loadData() {
       try {
-        const data = await api.getProjects();
-        setProjects(Array.isArray(data) ? data.slice(0, 3) : []);
+        const [projectsData, profileData] = await Promise.all([
+          api.getProjects(),
+          api.getProfile(),
+        ]);
+        setProjects(Array.isArray(projectsData) ? projectsData.slice(0, 3) : []);
+        setProfile(profileData);
       } catch (err) {
-        console.error('Failed to load projects:', err);
+        console.error('Failed to load home data:', err);
       } finally {
         setLoading(false);
       }
     }
-    loadProjects();
+    loadData();
   }, []);
-
-  // Curated showcase visuals matching the exact reference style (3 editorial cards)
-  const fallbackShowcases = [
-    {
-      id: 'showcase-1',
-      title: 'Distributed Cloud Mesh & High-Throughput Gateway',
-      category: 'Cloud Architecture',
-      slug: 'distributed-event-mesh',
-      summary: 'Event-driven message routing infrastructure handling 50k+ req/sec with sub-millisecond p99 latency.',
-      imageUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
-    },
-    {
-      id: 'showcase-2',
-      title: 'Minimalist Engineering Systems & Audio Pipeline',
-      category: 'Full-Stack Systems',
-      slug: 'enterprise-rbac-gateway',
-      summary: 'Real-time collaborative audio streaming platform and identity infrastructure built on WebSockets.',
-      imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
-    },
-    {
-      id: 'showcase-3',
-      title: 'Digital Identity Hub & Cryptographic Vault',
-      category: 'Application Security',
-      slug: 'distributed-event-mesh',
-      summary: 'Hardware-backed zero-trust authentication gateway designed for mission-critical enterprise environments.',
-      imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
-    },
-  ];
-
-  const showcaseItems = projects.length >= 3 ? projects : fallbackShowcases;
 
   return (
     <div className="space-y-14 sm:space-y-20">
@@ -66,30 +43,41 @@ export const HomePage: React.FC = () => {
 
         {/* Hero Body Content */}
         <div className="relative z-10 px-6 sm:px-12 md:px-14 pt-10 sm:pt-16 pb-10 sm:pb-14 flex flex-col justify-between min-h-[520px] sm:min-h-[580px]">
-          {/* Main 3-Column Visual Layout (Headline, Ambient Silhouette, Statement) */}
+          {/* Main 3-Column Visual Layout (Headline, PNG Cutout Profile Image, Statement) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
             {/* Left Column: Role & Title */}
-            <div className="lg:col-span-5 space-y-2 z-20">
+            <div className="lg:col-span-4 space-y-2 z-20">
               <span className="text-xs sm:text-sm font-medium text-neutral-300 tracking-wide block">
-                Hey, I'm a
+                Hey, I'm
               </span>
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
-                Software<br />
-                Architect<span className="text-orange-500">.</span>
+                Titan<br />
+                Alfatah<span className="text-orange-500">.</span>
               </h1>
             </div>
 
-            {/* Center Column: Silhouette Portrait with Warm Glow Backdrop */}
-            <div className="lg:col-span-3 flex justify-center items-center py-4 lg:py-0 relative">
-              <div className="relative w-56 sm:w-64 h-72 sm:h-80 overflow-hidden rounded-full shadow-2xl">
+            {/* Center Column: Cutout PNG Profile Photo without Card Box */}
+            <div className="lg:col-span-4 flex justify-center items-end py-4 lg:py-0 relative select-none">
+              {profile?.avatarUrl ? (
                 <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-                  alt="Titan Alfatah Portrait"
-                  className="w-full h-full object-cover object-top filter contrast-125 brightness-95"
+                  src={profile.avatarUrl}
+                  alt={profile.fullName || 'Titan Alfatah'}
+                  className="w-auto h-72 sm:h-84 md:h-[380px] max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(234,88,12,0.3)] transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-transparent opacity-60" />
-                <div className="absolute inset-0 bg-orange-600/20 mix-blend-color" />
-              </div>
+              ) : (
+                /* Pure Cutout Silhouette (No Card, No Box, blends directly with ambient glow) */
+                <div className="w-auto h-72 sm:h-84 md:h-[380px] flex items-end justify-center">
+                  <svg
+                    className="w-56 sm:w-68 h-72 sm:h-84 md:h-[380px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(234,88,12,0.2)]"
+                    viewBox="0 0 200 240"
+                    fill="currentColor"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M100 20 C75 20, 55 40, 55 68 C55 95, 75 115, 100 115 C125 115, 145 95, 145 68 C145 40, 125 20, 100 20 Z" />
+                    <path d="M25 240 C25 170, 55 140, 100 140 C145 140, 175 170, 175 240 Z" />
+                  </svg>
+                </div>
+              )}
             </div>
 
             {/* Right Column: Editorial Quote & Philosophy */}
@@ -144,32 +132,26 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. BRAND / TECHNOLOGY LOGO TICKER */}
+      {/* 2. REAL TECHNOLOGY ECOSYSTEM TICKER (AUTHENTIC STACK, ZERO DUMMY BRAND NAMES) */}
       <section className="px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-neutral-800/80 pb-10 text-neutral-400">
-        <div className="text-xs font-medium text-neutral-400 shrink-0">
-          Trusted by Brands & Built with World-Class Tech
+        <div className="text-xs font-medium text-neutral-400 shrink-0 font-mono">
+          Core Engineering Ecosystem:
         </div>
 
-        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 sm:gap-10 text-xs sm:text-sm font-bold tracking-tight text-neutral-300">
-          <div className="flex items-center gap-2 hover:text-white transition-colors">
-            <span className="w-2.5 h-2.5 rounded-full border border-neutral-400 block" />
-            <span>Supa Blox</span>
-          </div>
-          <div className="flex items-center gap-2 hover:text-white transition-colors">
-            <span className="text-xs">⧖</span>
-            <span>Hype Blox</span>
-          </div>
-          <div className="flex items-center gap-2 hover:text-white transition-colors">
-            <span className="text-xs">◐</span>
-            <span>Frame Blox</span>
-          </div>
-          <div className="flex items-center gap-2 hover:text-white transition-colors">
-            <span className="text-xs">◎</span>
-            <span>Ultra Blox</span>
-          </div>
-          <div className="flex items-center gap-2 hover:text-white transition-colors font-mono font-medium text-xs">
-            <span>✦ Cloudflare</span>
-          </div>
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-6 sm:gap-8 text-xs font-mono font-medium tracking-tight text-neutral-300">
+          <span className="hover:text-white transition-colors">TypeScript</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">React & Vite</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">Node.js & Express</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">Go (Golang)</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">Google Cloud & Firebase</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">Docker & K8s</span>
+          <span className="text-neutral-700">/</span>
+          <span className="hover:text-white transition-colors">PostgreSQL & Redis</span>
         </div>
       </section>
 
@@ -205,7 +187,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. VISUAL SHOWCASE CARDS (3 COLUMN ROUNDED CARDS EXACTLY AS IN TEMPLATE) */}
+      {/* 4. REAL SHOWCASE WORK (NO DUMMY SAMPLES) */}
       <section className="space-y-6 pt-4">
         <div className="flex items-baseline justify-between border-b border-neutral-800 pb-3">
           <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold">
@@ -220,48 +202,75 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        {/* 3 Large Vertical Rounded Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {showcaseItems.map((item: any) => (
-            <Link
-              key={item.id}
-              to={`/projects/${item.slug || 'distributed-event-mesh'}`}
-              className="group block rounded-3xl overflow-hidden bg-[#121215] border border-neutral-800/80 hover:border-neutral-600 transition-all duration-300 shadow-xl"
-            >
-              {/* Aspect Ratio 3:4 Vertical Editorial */}
-              <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900 relative">
-                <img
-                  src={item.imageUrl || item.thumbnailUrl}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-105 brightness-95"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-transparent opacity-90" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-semibold inline-block mb-2">
-                    {item.category}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold leading-snug group-hover:text-orange-400 transition-colors">
-                    {item.title}
-                  </h3>
-                </div>
+        {/* Display real projects if any exist; otherwise clean authentic empty state */}
+        {loading ? (
+          <div className="py-20 text-center font-mono text-xs text-neutral-500">
+            Loading verified projects...
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="p-12 sm:p-16 rounded-[32px] bg-[#121215] border border-neutral-800 text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center mx-auto text-neutral-400">
+              <Terminal className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-bold text-white">Project Showcase Curating</h3>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto leading-relaxed">
+                Koleksi proyek nyata sedang dikurasi dan akan segera dipublikasikan.
+              </p>
+            </div>
+            {isAdmin && (
+              <div className="pt-2">
+                <Link
+                  to="/admin/projects"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs font-semibold transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Tambah Proyek via CMS</span>
+                </Link>
               </div>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {projects.map((item) => (
+              <Link
+                key={item.id}
+                to={`/projects/${item.slug}`}
+                className="group block rounded-3xl overflow-hidden bg-[#121215] border border-neutral-800/80 hover:border-neutral-600 transition-all duration-300 shadow-xl"
+              >
+                <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900 relative">
+                  <img
+                    src={item.thumbnailUrl}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-105 brightness-95"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-transparent opacity-90" />
+                  <div className="absolute bottom-5 left-5 right-5 text-white">
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-semibold inline-block mb-2">
+                      {item.category}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold leading-snug group-hover:text-orange-400 transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+                </div>
 
-              {/* Bottom Metadata & Status */}
-              <div className="p-5 space-y-2">
-                <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
-                  {item.summary}
-                </p>
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500 pt-3 border-t border-neutral-800/80">
-                  <span className="text-neutral-400">Production Ready</span>
-                  <span className="text-orange-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                    Case study →
-                  </span>
+                <div className="p-5 space-y-2">
+                  <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                    {item.summary}
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500 pt-3 border-t border-neutral-800/80">
+                    <span className="text-neutral-400">{item.status}</span>
+                    <span className="text-orange-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                      Case study →
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

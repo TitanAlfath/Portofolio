@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { api } from '../services/api.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
-import { PillButton } from '../components/common/PillButton.js';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -25,7 +24,7 @@ export const ContactPage: React.FC = () => {
       await api.submitContact(formData);
       setStatus({
         type: 'success',
-        message: 'Your inquiry has been received. I will respond promptly.',
+        message: 'Pesan Anda telah berhasil terkirim. Terima kasih, saya akan merespons secepatnya.',
       });
       setFormData({
         name: '',
@@ -37,7 +36,7 @@ export const ContactPage: React.FC = () => {
     } catch (err: any) {
       setStatus({
         type: 'error',
-        message: err.message || 'Failed to deliver message. Please retry or email directly.',
+        message: err.message || 'Gagal mengirim pesan. Silakan coba kembali atau hubungi via email langsung.',
       });
     } finally {
       setLoading(false);
@@ -49,24 +48,24 @@ export const ContactPage: React.FC = () => {
       <SectionHeading
         kicker="Direct Channel"
         title="Get in Touch"
-        subtitle="For software engineering inquiries, system architecture consults, or research partnerships."
+        subtitle="Untuk diskusi proyek rekayasa perangkat lunak, konsultasi arsitektur sistem, atau kolaborasi teknis."
       />
 
       <div className="p-8 sm:p-10 rounded-[28px] bg-[#121215] border border-neutral-800/80 shadow-2xl space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-neutral-900 border border-neutral-800">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block">
-              Direct Inquiries
+              Direct Contact
             </span>
             <a
-              href="mailto:titan.alfatah@example.com"
+              href="mailto:contact@titanalfatah.com"
               className="text-sm font-bold text-white hover:text-orange-400 transition-colors"
             >
-              titan.alfatah@example.com
+              contact@titanalfatah.com
             </a>
           </div>
           <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-            Available for Q1 2027 projects
+            Available for collaboration
           </span>
         </div>
 
@@ -90,32 +89,32 @@ export const ContactPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="block text-neutral-400 font-medium">Your Name *</label>
+              <label className="block text-neutral-400 font-medium">Nama Anda *</label>
               <input
                 type="text"
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Jane Doe"
+                placeholder="Nama lengkap"
                 className="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-neutral-800 text-white focus:outline-none focus:border-orange-500 transition-colors"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="block text-neutral-400 font-medium">Email Address *</label>
+              <label className="block text-neutral-400 font-medium">Alamat Email *</label>
               <input
                 type="email"
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="jane@company.com"
+                placeholder="nama@email.com"
                 className="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-neutral-800 text-white focus:outline-none focus:border-orange-500 transition-colors"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-neutral-400 font-medium">Inquiry Nature</label>
+            <label className="block text-neutral-400 font-medium">Jenis Kolaborasi</label>
             <select
               value={formData.inquiryType}
               onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
@@ -129,25 +128,25 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-neutral-400 font-medium">Subject *</label>
+            <label className="block text-neutral-400 font-medium">Subjek Pesan *</label>
             <input
               type="text"
               required
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-              placeholder="e.g. Distributed backend migration"
+              placeholder="Contoh: Diskusi pengembangan platform backend"
               className="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-neutral-800 text-white focus:outline-none focus:border-orange-500 transition-colors"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-neutral-400 font-medium">Message Body *</label>
+            <label className="block text-neutral-400 font-medium">Isi Pesan *</label>
             <textarea
               required
               rows={5}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="Provide context regarding requirements, timeline, and scope..."
+              placeholder="Sampaikan kebutuhan, skala proyek, dan detail yang ingin didiskusikan..."
               className="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-neutral-800 text-white focus:outline-none focus:border-orange-500 transition-colors leading-relaxed"
             />
           </div>
@@ -158,7 +157,7 @@ export const ContactPage: React.FC = () => {
               disabled={loading}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 pl-6 pr-3 py-3 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-sans text-xs sm:text-sm font-semibold transition-all duration-200 disabled:opacity-50"
             >
-              <span>{loading ? 'Dispatching...' : 'Dispatch Message'}</span>
+              <span>{loading ? 'Mengirim...' : 'Kirim Pesan'}</span>
               <span className="w-7 h-7 rounded-full bg-white text-orange-600 flex items-center justify-center">
                 <Send className="w-3.5 h-3.5" />
               </span>

@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
             LinkedIn
           </a>
           <a
-            href="mailto:titan.alfatah@example.com"
+            href="mailto:contact@titanalfatah.com"
             className="hover:text-white transition-colors"
           >
             Email

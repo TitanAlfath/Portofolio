@@ -127,6 +127,7 @@ export const profileSettingsSchema = z.object({
     toolsAndMethods: z.array(z.string()),
   }),
   interests: z.array(z.string()),
+  avatarUrl: z.string().optional().or(z.literal('')),
   socialLinks: z.object({
     github: z.string().optional(),
     linkedin: z.string().optional(),
