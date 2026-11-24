@@ -71,7 +71,7 @@ export const HomePage: React.FC = () => {
               </h1>
             </motion.div>
 
-            {/* Center Column: Cutout PNG Profile Photo without Card Box + Subtle Floating Animation */}
+            {/* Center Column: Cutout PNG Profile Photo without Card Box + Subtle Floating Animation & Feathered Bottom Edge */}
             <div className="lg:col-span-4 flex justify-center items-end py-4 lg:py-0 relative select-none">
               <motion.div
                 initial={{ opacity: 0, scale: 0.94 }}
@@ -85,19 +85,41 @@ export const HomePage: React.FC = () => {
                   scale: { duration: 0.8, delay: 0.15 },
                   y: { repeat: Infinity, duration: 6, ease: 'easeInOut' },
                 }}
-                className="flex items-end justify-center"
+                className="relative flex items-end justify-center w-full"
               >
                 {profile?.avatarUrl ? (
-                  <img
-                    src={profile.avatarUrl}
-                    alt={profile.fullName || 'Titan Alfatah'}
-                    className="w-auto h-72 sm:h-84 md:h-[380px] max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(234,88,12,0.3)] transition-all duration-300"
-                  />
+                  <div className="relative flex items-end justify-center">
+                    <img
+                      src={profile.avatarUrl}
+                      alt={profile.fullName || 'Titan Alfatah'}
+                      style={{
+                        maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                      }}
+                      className="w-auto h-72 sm:h-84 md:h-[390px] max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(234,88,12,0.3)] transition-all duration-300"
+                    />
+                    {/* Soft progressive backdrop-blur overlay to feather the bottom edge */}
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-20 sm:h-28 pointer-events-none backdrop-blur-[4px]"
+                      style={{
+                        maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
+                      }}
+                    />
+                    {/* Soft ambient bottom gradient color fade matching hero background */}
+                    <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#121215] via-[#121215]/70 to-transparent pointer-events-none" />
+                  </div>
                 ) : (
-                  /* Pure Cutout Silhouette (No Card, No Box, blends directly with ambient glow) */
-                  <div className="w-auto h-72 sm:h-84 md:h-[380px] flex items-end justify-center">
+                  /* Pure Cutout Silhouette with Feathered Bottom */
+                  <div
+                    style={{
+                      maskImage: 'linear-gradient(to bottom, black 68%, rgba(0, 0, 0, 0.3) 88%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 68%, rgba(0, 0, 0, 0.3) 88%, transparent 100%)',
+                    }}
+                    className="w-auto h-72 sm:h-84 md:h-[390px] flex items-end justify-center relative"
+                  >
                     <svg
-                      className="w-56 sm:w-68 h-72 sm:h-84 md:h-[380px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(234,88,12,0.2)]"
+                      className="w-56 sm:w-68 h-72 sm:h-84 md:h-[390px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(234,88,12,0.2)]"
                       viewBox="0 0 200 240"
                       fill="currentColor"
                       xmlns="http://www.w3.org/2000/svg"
@@ -105,6 +127,7 @@ export const HomePage: React.FC = () => {
                       <path d="M100 20 C75 20, 55 40, 55 68 C55 95, 75 115, 100 115 C125 115, 145 95, 145 68 C145 40, 125 20, 100 20 Z" />
                       <path d="M25 240 C25 170, 55 140, 100 140 C145 140, 175 170, 175 240 Z" />
                     </svg>
+                    <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#121215] to-transparent pointer-events-none" />
                   </div>
                 )}
               </motion.div>

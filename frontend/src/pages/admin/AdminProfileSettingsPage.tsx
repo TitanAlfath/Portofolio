@@ -137,11 +137,26 @@ export const AdminProfileSettingsPage: React.FC = () => {
               </span>
 
               {profile.avatarUrl ? (
-                <img
-                  src={profile.avatarUrl}
-                  alt="Preview PNG"
-                  className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_20px_rgba(234,88,12,0.3)]"
-                />
+                <div className="relative flex items-end justify-center w-full">
+                  <img
+                    src={profile.avatarUrl}
+                    alt="Preview PNG"
+                    style={{
+                      maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
+                    }}
+                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_20px_rgba(234,88,12,0.3)]"
+                  />
+                  {/* Bottom feathering blur & fade overlay */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-10 pointer-events-none backdrop-blur-[2px] z-20"
+                    style={{
+                      maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 40%, black 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 40%, black 100%)',
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#08080A] via-[#08080A]/80 to-transparent pointer-events-none z-20" />
+                </div>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center p-4 relative z-10 text-neutral-500 space-y-2">
                   <ImageIcon className="w-8 h-8 text-neutral-600" />
