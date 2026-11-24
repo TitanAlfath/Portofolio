@@ -16,20 +16,17 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`space-y-2 mb-8 md:mb-12 ${align === 'center' ? 'text-center mx-auto' : 'text-left'} ${className}`}>
+    <div className={`space-y-1.5 mb-8 ${align === 'center' ? 'text-center mx-auto' : 'text-left'} ${className}`}>
       {kicker && (
-        <div className={`flex items-center gap-2 ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
-          <span className="w-2 h-0.5 bg-sky-500 inline-block" />
-          <span className="text-[11px] font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold">
-            {kicker}
-          </span>
-        </div>
+        <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-medium block">
+          {kicker}
+        </span>
       )}
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed">
+        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
           {subtitle}
         </p>
       )}
