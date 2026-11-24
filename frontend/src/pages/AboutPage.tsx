@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { api } from '../services/api.js';
+import { motion } from 'framer-motion';
+import { api, DEFAULT_FALLBACK_PROFILE } from '../services/api.js';
 import { UserProfile } from '../types/index.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
 import { PillButton } from '../components/common/PillButton.js';
@@ -39,7 +40,12 @@ export const AboutPage: React.FC = () => {
   ] : [];
 
   return (
-    <div className="space-y-12 sm:space-y-16">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="space-y-12 sm:space-y-16"
+    >
       <SectionHeading
         kicker="Biography & Philosophy"
         title="About Titan Alfatah"
@@ -132,6 +138,6 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
       </section>
-    </div>
+    </motion.div>
   );
 };

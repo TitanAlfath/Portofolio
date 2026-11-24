@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
 
@@ -44,7 +45,12 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-10 sm:space-y-12">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="max-w-3xl mx-auto space-y-10 sm:space-y-12"
+    >
       <SectionHeading
         kicker="Direct Channel"
         title="Get in Touch"
@@ -165,6 +171,6 @@ export const ContactPage: React.FC = () => {
           </div>
         </form>
       </div>
-    </div>
+    </motion.div>
   );
 };
