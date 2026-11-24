@@ -129,12 +129,12 @@ export const AdminProfileSettingsPage: React.FC = () => {
 
             {/* Live Cutout Preview */}
             <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#070709] border border-neutral-800 relative overflow-hidden min-h-[220px]">
-              {/* Simulated Ambient Red Glow Backdrop */}
-              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(220,38,38,0.35)_0%,_transparent_70%)]" />
+              {/* Simulated Ambient Orange Glow Backdrop */}
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(234,88,12,0.35)_0%,_transparent_70%)]" />
               
-              {/* Giant "PORTFOLIO" Preview Backing */}
+              {/* Giant "PORTFOLIO" Preview Backing (Rengkat & Oranye) */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-                <span className="font-display text-6xl font-black uppercase text-[#880d1e]/60 tracking-tight leading-none scale-y-110">
+                <span className="font-portfolio text-6xl font-black uppercase text-[#C2410C]/65 tracking-[-0.055em] leading-none">
                   PORTFOLIO
                 </span>
               </div>
@@ -152,7 +152,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
                       maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                       WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                     }}
-                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_25px_rgba(220,38,38,0.35)]"
+                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_25px_rgba(234,88,12,0.35)]"
                   />
                   {/* Bottom feathering blur & fade overlay */}
                   <div

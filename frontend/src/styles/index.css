@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Caveat:wght@600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,6 +15,18 @@
   code, pre {
     font-family: 'JetBrains Mono', monospace;
   }
+}
+
+/* Watermark typography: Tall, ultra-condensed & tightly packed ("rengkat") */
+.font-portfolio {
+  font-family: 'Bebas Neue', 'Anton', 'Impact', sans-serif;
+  letter-spacing: -0.045em;
+  transform: scaleY(1.22) scaleX(0.85);
+  display: inline-block;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
 }
 
 /* Warm Sunset Spotlight Background */

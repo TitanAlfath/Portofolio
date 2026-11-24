@@ -39,14 +39,14 @@ export const HomePage: React.FC = () => {
     <div className="space-y-12 sm:space-y-16">
       {/* 1. HERO POSTER CONTAINER (EDITORIAL MAGAZINE STYLE WITH GIANT BACKGROUND "PORTFOLIO") */}
       <section className="relative w-full rounded-[24px] sm:rounded-[32px] overflow-hidden bg-[#070709] border border-neutral-800/80 shadow-2xl">
-        {/* Deep Crimson Ambient Radial Glow behind the cutout portrait */}
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,_rgba(220,38,38,0.35)_0%,_rgba(153,27,27,0.18)_35%,_rgba(7,7,9,0)_72%)]" />
+        {/* Deep Warm Ember / Orange Ambient Radial Glow behind the cutout portrait */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,_rgba(234,88,12,0.42)_0%,_rgba(180,60,10,0.22)_35%,_rgba(7,7,9,0)_72%)]" />
 
         {/* Integrated Top Navigation Header */}
         <div className="relative z-40 pt-5 sm:pt-6 px-6 sm:px-10 flex items-center justify-between border-b border-white/5 pb-4">
           {/* Top Left: Role Titles */}
           <div className="flex flex-col text-left select-none">
-            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-red-500 uppercase">
+            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-orange-500 uppercase">
               SOFTWARE ARCHITECT
             </span>
             <span className="text-[9px] sm:text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
@@ -72,23 +72,23 @@ export const HomePage: React.FC = () => {
             })}
           </nav>
 
-          {/* Top Right: Available for Freelance / Contract with red accent */}
+          {/* Top Right: Available for Freelance / Contract with orange accent */}
           <Link
             to="/contact"
             className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors group"
           >
             <span className="hidden sm:inline">AVAILABLE FOR FREELANCE</span>
             <span className="sm:hidden">CONTACT</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
 
         {/* Hero Body with Giant Background Typography & 3D Layered Composition */}
         <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
           
-          {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO") */}
+          {/* LAYER 0: GIANT BACKGROUND TIGHT CONDENSED TYPOGRAPHY ("PORTFOLIO" - RENGKAT & ORANYE) */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-            <span className="font-display text-[23vw] sm:text-[21vw] lg:text-[240px] font-black uppercase tracking-tight text-[#880d1e] sm:text-[#a01a24] opacity-90 leading-none select-none text-center whitespace-nowrap transform scale-y-110 drop-shadow-[0_0_50px_rgba(220,38,38,0.25)]">
+            <span className="font-portfolio text-[22vw] sm:text-[20vw] lg:text-[225px] font-black uppercase tracking-[-0.055em] text-[#C2410C] sm:text-[#EA580C] opacity-90 leading-none select-none text-center whitespace-nowrap drop-shadow-[0_0_55px_rgba(234,88,12,0.35)]">
               PORTFOLIO
             </span>
           </div>
@@ -104,7 +104,7 @@ export const HomePage: React.FC = () => {
               className="lg:col-span-4 space-y-4 pb-4 sm:pb-6 z-20 order-2 lg:order-1"
             >
               <div className="space-y-1">
-                <span className="font-script text-2xl sm:text-3xl text-red-400 font-semibold italic block tracking-wide">
+                <span className="font-script text-2xl sm:text-3xl text-orange-400 font-semibold italic block tracking-wide">
                   Hello, I'm
                 </span>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[0.92]">
@@ -122,7 +122,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs sm:text-sm font-bold text-red-500 uppercase tracking-wider font-mono">
+                <p className="text-xs sm:text-sm font-bold text-orange-500 uppercase tracking-wider font-mono">
                   {profile.title || 'SOFTWARE ARCHITECT & UI/UX CREATOR'}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xs font-normal">
@@ -132,8 +132,8 @@ export const HomePage: React.FC = () => {
 
               {/* Status Pill Badge */}
               <div className="pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-950/40 border border-red-800/40 text-[10px] sm:text-[11px] font-mono text-neutral-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-950/40 border border-orange-800/40 text-[10px] sm:text-[11px] font-mono text-neutral-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
                   <span># AVAILABLE WORLDWIDE</span>
                 </div>
               </div>
@@ -156,7 +156,7 @@ export const HomePage: React.FC = () => {
                         maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                         WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                       }}
-                      className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain filter drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)] transition-all duration-300"
+                      className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain filter drop-shadow-[0_20px_45px_rgba(234,88,12,0.35)] transition-all duration-300"
                     />
                     {/* Soft progressive backdrop-blur overlay to feather the bottom edge */}
                     <div
@@ -179,7 +179,7 @@ export const HomePage: React.FC = () => {
                     className="w-auto h-80 sm:h-[420px] md:h-[480px] flex items-end justify-center relative"
                   >
                     <svg
-                      className="w-64 sm:w-80 h-80 sm:h-[420px] md:h-[480px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(220,38,38,0.2)]"
+                      className="w-64 sm:w-80 h-80 sm:h-[420px] md:h-[480px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(234,88,12,0.2)]"
                       viewBox="0 0 200 240"
                       fill="currentColor"
                       xmlns="http://www.w3.org/2000/svg"
@@ -202,7 +202,7 @@ export const HomePage: React.FC = () => {
             >
               {/* Star Quote */}
               <div className="flex items-start gap-3 max-w-[260px]">
-                <div className="w-6 h-6 rounded-full border border-red-800/50 flex items-center justify-center shrink-0 text-red-500 text-xs">
+                <div className="w-6 h-6 rounded-full border border-orange-800/50 flex items-center justify-center shrink-0 text-orange-500 text-xs">
                   ✦
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-snug font-sans">
@@ -213,7 +213,7 @@ export const HomePage: React.FC = () => {
               {/* Stacked Numerical Stats with Clean Dividers */}
               <div className="space-y-4 pt-4 border-t border-white/10 max-w-[220px]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     3+
                   </span>
                   <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
@@ -222,7 +222,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     40+
                   </span>
                   <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
@@ -231,7 +231,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     20+
                   </span>
                   <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
@@ -255,7 +255,7 @@ export const HomePage: React.FC = () => {
           className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white transition-colors group"
         >
           <span>VIEW ALL PROJECTS</span>
-          <ArrowUpRight className="w-4 h-4 text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <ArrowUpRight className="w-4 h-4 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </div>
 
@@ -275,7 +275,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left Title */}
           <div className="lg:col-span-7 space-y-3">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-red-500 block">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-orange-500 block">
               Behind the Architecture
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
@@ -294,7 +294,7 @@ export const HomePage: React.FC = () => {
               <span className="text-xs font-mono text-neutral-400">
                 Let's Build Something Meaningful Together
               </span>
-              <PillButton to="/contact" variant="red">
+              <PillButton to="/contact" variant="orange">
                 Get in touch
               </PillButton>
             </div>
