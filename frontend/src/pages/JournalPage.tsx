@@ -23,40 +23,49 @@ export const JournalPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <SectionHeading
-        kicker="Tulisan"
-        title="Jurnal & Catatan Teknis"
-        subtitle="Catatan seputar arsitektur sistem, distributed services, dan rekayasa perangkat lunak."
+        kicker="Publications & Research"
+        title="Journal & Systems Notes"
+        subtitle="In-depth explorations on high-concurrency systems, distributed consistency, and application security."
       />
 
       {loading ? (
-        <p className="text-xs font-mono text-neutral-400">Loading...</p>
+        <p className="text-xs font-mono text-neutral-500 py-16 text-center">Loading articles...</p>
       ) : articles.length === 0 ? (
-        <p className="text-xs font-mono text-neutral-400">Belum ada artikel yang dipublikasikan.</p>
+        <p className="text-xs font-mono text-neutral-500 py-16 text-center">No articles published yet.</p>
       ) : (
-        <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+        <div className="space-y-6">
           {articles.map((art) => (
-            <article key={art.id} className="py-6 space-y-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100 hover:underline">
-                  <Link to={`/journal/${art.slug}`}>{art.title}</Link>
-                </h3>
-                <span className="text-xs font-mono text-neutral-400 whitespace-nowrap">
-                  {art.readTimeMinutes} min
+            <article
+              key={art.id}
+              className="p-6 sm:p-8 rounded-3xl bg-[#121215] border border-neutral-800/80 hover:border-neutral-700 transition-colors space-y-3"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold">
+                  {art.category}
+                </span>
+                <span className="text-xs font-mono text-neutral-500">
+                  {art.readTimeMinutes} min read
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+
+              <h3 className="text-lg sm:text-xl font-bold text-white hover:text-orange-400 transition-colors">
+                <Link to={`/journal/${art.slug}`}>{art.title}</Link>
+              </h3>
+
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                 {art.summary}
               </p>
-              <div className="flex items-center gap-2 pt-1 text-[11px] font-mono text-neutral-400">
-                <span>{art.category}</span>
-                {art.tags && art.tags.length > 0 && (
-                  <>
-                    <span>·</span>
-                    <span>{art.tags.join(', ')}</span>
-                  </>
-                )}
+
+              <div className="flex items-center justify-between pt-3 border-t border-neutral-800 text-[11px] font-mono text-neutral-400">
+                <span>{art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : 'Recent'}</span>
+                <Link
+                  to={`/journal/${art.slug}`}
+                  className="text-orange-400 hover:underline inline-flex items-center gap-1"
+                >
+                  Read essay →
+                </Link>
               </div>
             </article>
           ))}

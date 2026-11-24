@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import { api } from '../services/api.js';
 import { Project } from '../types/index.js';
-import { Badge } from '../components/common/Badge.js';
+import { PillButton } from '../components/common/PillButton.js';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -27,134 +27,121 @@ export const ProjectDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="py-20 text-center font-mono text-xs text-slate-500">
-        Memuat studi kasus...
+      <div className="py-24 text-center font-mono text-xs text-neutral-500">
+        Loading case study...
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="py-20 text-center space-y-4">
-        <h2 className="text-lg font-bold">Proyek tidak ditemukan</h2>
-        <Link to="/projects" className="text-xs font-mono text-sky-500 hover:underline">
-          ← Kembali ke daftar proyek
+      <div className="py-24 text-center space-y-4">
+        <h2 className="text-xl font-bold text-white">Project Not Found</h2>
+        <Link to="/projects" className="text-xs font-mono text-orange-400 hover:underline">
+          ← Return to Projects
         </Link>
       </div>
     );
   }
 
   return (
-    <article className="space-y-10">
+    <article className="space-y-10 sm:space-y-12">
       <div>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Kembali ke Proyek</span>
+          <span>Back to Projects</span>
         </Link>
       </div>
 
-      <header className="space-y-4 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">{project.category}</Badge>
-          <span className="text-xs font-mono text-slate-400">Status: {project.status}</span>
+      {/* Header Container */}
+      <header className="space-y-4 pb-8 border-b border-neutral-800">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold">
+            {project.category}
+          </span>
+          <span className="text-xs font-mono text-neutral-500">
+            Status: {project.status}
+          </span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           {project.title}
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl">
           {project.summary}
         </p>
 
-        <div className="flex items-center gap-3 pt-2 text-xs font-mono">
+        {/* Action Buttons */}
+        <div className="flex flex-wrap items-center gap-4 pt-3">
           {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3.5 py-1.5 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-medium hover:opacity-90 inline-flex items-center gap-1.5"
-            >
-              <span>Demo</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            <PillButton href={project.demoUrl} variant="orange">
+              Live Production Demo
+            </PillButton>
           )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#121215] border border-neutral-800 hover:border-neutral-600 text-neutral-200 text-xs font-mono font-semibold transition-colors"
             >
-              <Github className="w-3.5 h-3.5" />
-              <span>Repository</span>
+              <Github className="w-4 h-4" />
+              <span>Source Code</span>
             </a>
           )}
         </div>
       </header>
 
-      {/* Main Image */}
-      <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 aspect-video bg-slate-100 dark:bg-slate-900">
+      {/* Hero Image */}
+      <div className="rounded-[28px] overflow-hidden bg-[#121215] border border-neutral-800 shadow-2xl">
         <img
           src={project.thumbnailUrl}
           alt={project.title}
-          className="w-full h-full object-cover"
+          className="w-full h-auto max-h-[520px] object-cover"
         />
       </div>
 
-      {/* Problem & Solution */}
-      <div className="space-y-8 pt-4">
-        <div className="space-y-2">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-slate-500 font-semibold">
-            Permasalahan (Problem Statement)
+      {/* Problem, Solution */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 pt-4">
+        <div className="p-8 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-3">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-orange-500 font-semibold">
+            Problem Statement
           </h2>
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
             {project.problemStatement}
           </p>
         </div>
 
-        <div className="space-y-2">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-slate-500 font-semibold">
-            Pendekatan & Solusi Teknis
+        <div className="p-8 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-3">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-orange-500 font-semibold">
+            Engineered Solution
           </h2>
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
             {project.solutionOverview}
           </p>
         </div>
       </div>
 
-      {/* Technologies */}
-      <div className="space-y-3 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-slate-500 font-semibold">
-          Teknologi yang Digunakan
+      {/* Tech Stack */}
+      <section className="p-8 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-4">
+        <h2 className="text-xs font-mono uppercase tracking-wider text-orange-500 font-semibold">
+          Technologies & Ecosystem
         </h2>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <Badge key={tech} variant="default">
+            <span
+              key={tech}
+              className="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-300"
+            >
               {tech}
-            </Badge>
+            </span>
           ))}
         </div>
-      </div>
-
-      {/* Screenshots */}
-      {project.galleryUrls && project.galleryUrls.length > 0 && (
-        <div className="space-y-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-slate-500 font-semibold">
-            Dokumentasi Visual
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {project.galleryUrls.map((url, i) => (
-              <div key={i} className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 aspect-video">
-                <img src={url} alt={`${project.title} visual ${i + 1}`} className="w-full h-full object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      </section>
     </article>
   );
 };

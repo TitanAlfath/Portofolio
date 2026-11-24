@@ -1,37 +1,39 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sun, Moon, Menu, X } from 'lucide-react';
-import { useTheme } from '../../hooks/useTheme.js';
+import { Menu, X } from 'lucide-react';
+import { PillButton } from './PillButton.js';
 import { useAuth } from '../../hooks/useAuth.js';
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
+  { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Projects', path: '/projects' },
   { label: 'Experience', path: '/experience' },
-  { label: 'Achievements', path: '/achievements' },
   { label: 'Journal', path: '/journal' },
-  { label: 'Gallery', path: '/gallery' },
-  { label: 'Contact', path: '/contact' },
 ];
 
-export const Navbar: React.FC = () => {
-  const { theme, toggleTheme } = useTheme();
-  const { isAdmin } = useAuth();
+interface NavbarProps {
+  embedded?: boolean;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ embedded = false }) => {
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { isAdmin } = useAuth();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="w-full bg-[#FAFAFA] dark:bg-[#0C0C0C] sticky top-0 z-30 transition-colors">
-      <div className="max-w-2xl mx-auto px-6 h-20 flex items-center justify-between">
-        <Link 
-          to="/" 
-          className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 hover:opacity-75 transition-opacity"
+    <header className={`w-full relative z-40 ${embedded ? 'pt-4 sm:pt-6 px-6 sm:px-10' : 'pt-4 sm:pt-6 px-4 sm:px-6 md:px-8'}`}>
+      <div className="max-w-6xl mx-auto flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          className="text-base sm:text-lg font-bold tracking-tight text-white hover:opacity-90 transition-opacity flex items-center gap-1.5"
         >
-          Titan Alfatah
+          <span>Titan Alfatah</span>
         </Link>
 
-        {/* Desktop Links */}
-        <nav className="hidden sm:flex items-center gap-5 text-xs text-neutral-500 dark:text-neutral-400">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8 text-xs sm:text-sm text-neutral-300">
           {NAV_ITEMS.map((item) => {
             const active = location.pathname === item.path;
             return (
@@ -39,79 +41,68 @@ export const Navbar: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 className={`transition-colors ${
-                  active 
-                    ? 'text-neutral-900 dark:text-neutral-100 font-medium' 
-                    : 'hover:text-neutral-900 dark:hover:text-neutral-100'
+                  active ? 'text-white font-semibold' : 'text-neutral-300/80 hover:text-white'
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-
           {isAdmin && (
-            <Link
-              to="/admin"
-              className="font-mono text-amber-600 dark:text-amber-400 hover:underline"
-            >
+            <Link to="/admin" className="text-xs font-mono text-orange-400 hover:underline">
               CMS
             </Link>
           )}
-
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="p-1 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors ml-1"
-          >
-            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          </button>
         </nav>
 
-        {/* Mobile controls */}
-        <div className="sm:hidden flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="p-1.5 text-neutral-500 dark:text-neutral-400"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            className="p-1.5 text-neutral-900 dark:text-neutral-100"
-          >
-            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+        {/* Action Button: Capsule pill button with orange circle arrow */}
+        <div className="hidden sm:block">
+          <PillButton to="/contact" variant="white">
+            Get in touch
+          </PillButton>
         </div>
+
+        {/* Mobile menu toggle */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-2 text-white hover:text-orange-400 transition-colors"
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Mobile dropdown */}
-      {menuOpen && (
-        <div className="sm:hidden border-b border-neutral-200 dark:border-neutral-800 bg-[#FAFAFA] dark:bg-[#0C0C0C] px-6 py-4 space-y-3 text-sm">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setMenuOpen(false)}
-              className={`block ${
-                location.pathname === item.path
-                  ? 'text-neutral-900 dark:text-neutral-100 font-medium'
-                  : 'text-neutral-500 dark:text-neutral-400'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          {isAdmin && (
-            <Link
-              to="/admin"
-              onClick={() => setMenuOpen(false)}
-              className="block font-mono text-xs text-amber-600"
-            >
-              Admin Dashboard
-            </Link>
-          )}
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden mt-3 p-6 rounded-3xl bg-[#121215] border border-neutral-800 space-y-5 shadow-2xl">
+          <div className="space-y-3">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileOpen(false)}
+                className={`block text-base ${
+                  location.pathname === item.path ? 'text-white font-bold' : 'text-neutral-400'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            {isAdmin && (
+              <Link
+                to="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="block text-sm font-mono text-orange-400"
+              >
+                Admin Dashboard
+              </Link>
+            )}
+          </div>
+          <div className="pt-2">
+            <PillButton to="/contact" variant="white" className="w-full justify-between">
+              Get in touch
+            </PillButton>
+          </div>
         </div>
       )}
     </header>

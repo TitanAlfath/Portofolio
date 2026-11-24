@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clock, Calendar, Tag, Share2 } from 'lucide-react';
+import { ArrowLeft, Clock } from 'lucide-react';
 import { api } from '../services/api.js';
 import { Article } from '../types/index.js';
-import { Badge } from '../components/common/Badge.js';
 
 export const ArticleDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -27,18 +26,18 @@ export const ArticleDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="py-20 text-center font-mono text-xs text-slate-500">
-        Memuat artikel...
+      <div className="py-24 text-center font-mono text-xs text-neutral-500">
+        Loading article...
       </div>
     );
   }
 
   if (!article) {
     return (
-      <div className="py-20 text-center space-y-4">
-        <h2 className="text-xl font-bold">Artikel Tidak Ditemukan</h2>
-        <Link to="/journal" className="inline-block text-xs font-mono text-sky-500 hover:underline">
-          ← Kembali ke Indeks Jurnal
+      <div className="py-24 text-center space-y-4">
+        <h2 className="text-xl font-bold text-white">Article Not Found</h2>
+        <Link to="/journal" className="inline-block text-xs font-mono text-orange-400 hover:underline">
+          ← Return to Journal
         </Link>
       </div>
     );
@@ -50,91 +49,58 @@ export const ArticleDetailPage: React.FC = () => {
       <div>
         <Link
           to="/journal"
-          className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Kembali ke Indeks Jurnal</span>
+          <span>Back to Journal</span>
         </Link>
       </div>
 
       {/* Article Header */}
-      <header className="space-y-4 pb-8 border-b border-slate-200 dark:border-slate-800">
+      <header className="space-y-4 pb-8 border-b border-neutral-800">
         <div className="flex items-center gap-3">
-          <Badge variant="accent">{article.category}</Badge>
-          <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
+          <span className="text-xs font-mono px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold">
+            {article.category}
+          </span>
+          <span className="text-xs font-mono text-neutral-500 flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" />
-            {article.readTimeMinutes} menit baca
+            {article.readTimeMinutes} min read
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-snug">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           {article.title}
         </h1>
 
-        <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+        <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
           {article.summary}
         </p>
 
-        <div className="pt-2 flex items-center justify-between text-xs font-mono text-slate-500">
-          <span>Oleh Titan Alfatah</span>
-          <div className="flex gap-2">
-            {article.tags.map((tag) => (
-              <span key={tag} className="text-slate-400">#{tag}</span>
-            ))}
-          </div>
+        <div className="pt-2 flex items-center justify-between text-xs font-mono text-neutral-500">
+          <span>By Titan Alfatah</span>
+          {article.publishedAt && (
+            <span>{new Date(article.publishedAt).toLocaleDateString()}</span>
+          )}
         </div>
       </header>
 
-      {/* Cover Image if available */}
+      {/* Cover Image if present */}
       {article.coverImageUrl && (
-        <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 aspect-video">
+        <div className="rounded-[28px] overflow-hidden bg-[#121215] border border-neutral-800 shadow-xl">
           <img
             src={article.coverImageUrl}
             alt={article.title}
-            className="w-full h-full object-cover"
+            className="w-full h-auto max-h-[460px] object-cover"
           />
         </div>
       )}
 
-      {/* Article Content */}
-      <div className="prose dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 leading-relaxed space-y-6">
-        {article.content.split('\n\n').map((block, idx) => {
-          if (block.startsWith('## ')) {
-            return (
-              <h2 key={idx} className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 pt-6">
-                {block.replace('## ', '')}
-              </h2>
-            );
-          }
-          if (block.startsWith('### ')) {
-            return (
-              <h3 key={idx} className="text-xl font-bold text-slate-900 dark:text-slate-100 pt-4">
-                {block.replace('### ', '')}
-              </h3>
-            );
-          }
-          if (block.startsWith('```')) {
-            const codeContent = block.replace(/```[a-z]*\n?/g, '').trim();
-            return (
-              <pre key={idx} className="p-4 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">
-                <code>{codeContent}</code>
-              </pre>
-            );
-          }
-          return <p key={idx} className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">{block}</p>;
-        })}
+      {/* Body Content */}
+      <div className="p-8 sm:p-10 rounded-[28px] bg-[#121215] border border-neutral-800/80 shadow-xl text-neutral-200 leading-relaxed space-y-6 text-sm sm:text-base">
+        <div className="whitespace-pre-line">
+          {article.content}
+        </div>
       </div>
-
-      {/* Post-reading Bio Footer */}
-      <footer className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold flex items-center justify-center font-mono">
-          TA
-        </div>
-        <div>
-          <span className="font-bold text-sm block">Titan Alfatah</span>
-          <span className="text-xs text-slate-500 font-mono">Senior Full-Stack Engineer & Software Architect</span>
-        </div>
-      </footer>
     </article>
   );
 };

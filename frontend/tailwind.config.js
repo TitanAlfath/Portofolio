@@ -8,28 +8,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          light: '#FFFFFF',
-          dark: '#090A0F',
+        dark: {
+          bg: '#08080A',
+          card: '#121215',
+          elevated: '#18181D',
+          border: '#24242B',
         },
-        surface: {
-          light: '#F8FAFC',
-          dark: '#11131A',
-        },
-        border: {
-          light: '#E2E8F0',
-          dark: '#1E2330',
-        },
-        brand: {
-          blue: '#0284C7',
-          'blue-hover': '#0369A1',
-          'blue-dark': '#38BDF8',
+        accent: {
+          orange: '#FF5722',
+          flame: '#F97316',
+          amber: '#FB923C',
+          glow: 'rgba(249, 115, 22, 0.15)',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
+      borderRadius: {
+        '2.5xl': '1.25rem',
+        '3xl': '1.5rem',
+        '4xl': '2rem',
+        '5xl': '2.5rem',
+      }
     },
   },
   plugins: [],

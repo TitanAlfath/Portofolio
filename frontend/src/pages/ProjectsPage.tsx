@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Github, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { api } from '../services/api.js';
 import { Project } from '../types/index.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
-import { Badge } from '../components/common/Badge.js';
-import { CardSkeleton } from '../components/common/Skeleton.js';
 
 const CATEGORIES = ['All', 'Full-Stack', 'Systems & Backend', 'Mobile', 'Cloud & DevOps', 'Research'];
 
@@ -32,24 +30,24 @@ export const ProjectsPage: React.FC = () => {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="space-y-8 sm:space-y-12">
+    <div className="space-y-10 sm:space-y-14">
       <SectionHeading
-        kicker="Koleksi Pekerjaan"
-        title="Proyek & Studi Kasus"
-        subtitle="Daftar sistem software, arsitektur backend, dan aplikasi web yang telah saya rancang dan kembangkan."
+        kicker="Featured Portfolio"
+        title="Projects & Case Studies"
+        subtitle="A collection of production software systems, distributed services, and web applications engineered for scale."
       />
 
-      {/* Filter and Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      {/* Filter and Search Bar */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-6 border-b border-neutral-800">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`whitespace-nowrap px-3 py-1 rounded text-xs font-mono transition-colors ${
+              className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono font-medium transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                  ? 'bg-orange-500 text-white font-semibold'
+                  : 'bg-[#121215] text-neutral-400 hover:text-white border border-neutral-800'
               }`}
             >
               {cat}
@@ -57,19 +55,19 @@ export const ProjectsPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="relative w-full sm:w-72">
+          <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Cari proyek atau teknologi..."
+            placeholder="Search projects or stack..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-7 py-1.5 text-xs font-mono rounded border border-slate-200 dark:border-slate-800 bg-transparent text-slate-900 dark:text-slate-100 focus:outline-none focus:border-slate-500"
+            className="w-full pl-9 pr-8 py-2 text-xs font-mono rounded-full border border-neutral-800 bg-[#121215] text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-orange-500 transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -77,78 +75,76 @@ export const ProjectsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Projects List */}
+      {/* Projects Grid */}
       {loading ? (
-        <div className="space-y-6">
-          <CardSkeleton />
-          <CardSkeleton />
+        <div className="py-20 text-center font-mono text-xs text-neutral-500">
+          Loading engineering systems...
         </div>
       ) : projects.length === 0 ? (
-        <div className="py-16 text-center text-xs font-mono text-slate-500">
-          Tidak ada proyek yang sesuai dengan kriteria.
+        <div className="py-16 text-center space-y-2 border border-dashed border-neutral-800 rounded-3xl p-8">
+          <p className="text-sm text-neutral-400">No projects found matching the filter.</p>
+          <button
+            onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
+            className="text-xs font-mono text-orange-400 hover:underline"
+          >
+            Reset filters
+          </button>
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((proj) => (
-            <article key={proj.id} className="py-8 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-                    <Link to={`/projects/${proj.slug}`}>{proj.title}</Link>
+            <Link
+              key={proj.id}
+              to={`/projects/${proj.slug}`}
+              className="group block rounded-3xl overflow-hidden bg-[#121215] border border-neutral-800/80 hover:border-neutral-600 transition-all duration-300 shadow-xl"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900 relative">
+                <img
+                  src={proj.thumbnailUrl}
+                  alt={proj.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter contrast-105 brightness-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-transparent opacity-90" />
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-semibold inline-block mb-2">
+                    {proj.category}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold leading-snug group-hover:text-orange-400 transition-colors">
+                    {proj.title}
                   </h3>
-                  <Badge variant="outline">{proj.category}</Badge>
-                </div>
-                <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
-                  {proj.githubUrl && (
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-slate-900 dark:hover:text-slate-100 inline-flex items-center gap-1"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Code</span>
-                    </a>
-                  )}
-                  {proj.demoUrl && (
-                    <a
-                      href={proj.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-slate-900 dark:hover:text-slate-100 inline-flex items-center gap-1"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Demo</span>
-                    </a>
-                  )}
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
-                {proj.summary}
-              </p>
+              <div className="p-5 space-y-2.5">
+                <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                  {proj.summary}
+                </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-mono">
-                <div className="flex flex-wrap gap-1.5">
-                  {proj.technologies.map((tech) => (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {proj.technologies.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800"
                     >
                       {tech}
                     </span>
                   ))}
+                  {proj.technologies.length > 3 && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 text-neutral-500">
+                      +{proj.technologies.length - 3}
+                    </span>
+                  )}
                 </div>
 
-                <Link
-                  to={`/projects/${proj.slug}`}
-                  className="text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 font-semibold"
-                >
-                  <span>Baca Studi Kasus</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500 pt-3 border-t border-neutral-800/80">
+                  <span className="text-neutral-400">{proj.status}</span>
+                  <span className="text-orange-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    Case study →
+                  </span>
+                </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
