@@ -128,16 +128,23 @@ export const AdminProfileSettingsPage: React.FC = () => {
             </div>
 
             {/* Live Cutout Preview */}
-            <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#08080A] border border-neutral-800 relative overflow-hidden min-h-[220px]">
-              {/* Simulated Ambient Glow Backdrop */}
-              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(234,88,12,0.35)_0%,_transparent_70%)]" />
+            <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#070709] border border-neutral-800 relative overflow-hidden min-h-[220px]">
+              {/* Simulated Ambient Red Glow Backdrop */}
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(220,38,38,0.35)_0%,_transparent_70%)]" />
               
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 absolute top-2.5 left-3 z-10">
-                Live Hero Preview (No Card)
+              {/* Giant "PORTFOLIO" Preview Backing */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+                <span className="font-display text-6xl font-black uppercase text-[#880d1e]/60 tracking-tight leading-none scale-y-110">
+                  PORTFOLIO
+                </span>
+              </div>
+
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 absolute top-2.5 left-3 z-20">
+                Live Hero Preview (Poster Style)
               </span>
 
               {profile.avatarUrl ? (
-                <div className="relative flex items-end justify-center w-full">
+                <div className="relative flex items-end justify-center w-full z-10">
                   <img
                     src={profile.avatarUrl}
                     alt="Preview PNG"
@@ -145,7 +152,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
                       maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                       WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                     }}
-                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_20px_rgba(234,88,12,0.3)]"
+                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_25px_rgba(220,38,38,0.35)]"
                   />
                   {/* Bottom feathering blur & fade overlay */}
                   <div
@@ -155,7 +162,7 @@ export const AdminProfileSettingsPage: React.FC = () => {
                       WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 40%, black 100%)',
                     }}
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#08080A] via-[#08080A]/80 to-transparent pointer-events-none z-20" />
+                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent pointer-events-none z-20" />
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center p-4 relative z-10 text-neutral-500 space-y-2">

@@ -24,6 +24,8 @@ export default {
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        script: ['Caveat', 'cursive'],
+        display: ['Bebas Neue', 'Impact', 'sans-serif'],
       },
       borderRadius: {
         '2.5xl': '1.25rem',

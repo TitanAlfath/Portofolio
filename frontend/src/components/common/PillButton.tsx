@@ -8,7 +8,7 @@ interface PillButtonProps {
   href?: string;
   onClick?: () => void;
   children: React.ReactNode;
-  variant?: 'white' | 'orange' | 'dark';
+  variant?: 'white' | 'orange' | 'dark' | 'red';
   className?: string;
 }
 
@@ -23,7 +23,11 @@ export const PillButton: React.FC<PillButtonProps> = ({
   const styles = {
     white: {
       btn: 'bg-white text-neutral-900 hover:bg-neutral-100 shadow-md hover:shadow-lg',
-      circle: 'bg-orange-500 text-white',
+      circle: 'bg-red-600 text-white',
+    },
+    red: {
+      btn: 'bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-600/30',
+      circle: 'bg-white text-red-600',
     },
     orange: {
       btn: 'bg-orange-500 text-white hover:bg-orange-600 shadow-lg shadow-orange-500/25',
@@ -31,7 +35,7 @@ export const PillButton: React.FC<PillButtonProps> = ({
     },
     dark: {
       btn: 'bg-[#121215] text-neutral-100 border border-neutral-800 hover:border-neutral-700',
-      circle: 'bg-orange-500 text-white',
+      circle: 'bg-red-600 text-white',
     },
   }[variant];
 

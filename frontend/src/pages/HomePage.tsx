@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Plus, Terminal } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Plus, Terminal } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
 import { Project, UserProfile } from '../types/index.js';
 import { PillButton } from '../components/common/PillButton.js';
-import { Navbar } from '../components/common/Navbar.js';
+import { NAV_ITEMS } from '../components/common/Navbar.js';
 import { MarqueeTicker } from '../components/common/MarqueeTicker.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { DEFAULT_FALLBACK_PROFILE } from '../services/api.js';
 
 export const HomePage: React.FC = () => {
+  const location = useLocation();
   const [projects, setProjects] = useState<Project[]>([]);
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
@@ -34,57 +35,116 @@ export const HomePage: React.FC = () => {
     loadData();
   }, []);
 
-  const SPECIALIZATIONS = [
-    { num: '#01', label: 'Brand & System Strategy' },
-    { num: '#02', label: 'Cloud Architecture' },
-    { num: '#03', label: 'Full-Stack Systems' },
-    { num: '#04', label: 'Application Security' },
-  ];
-
   return (
-    <div className="space-y-14 sm:space-y-20">
-      {/* 1. HERO CONTAINER (FOLIOBLOX STYLE WITH INTEGRATED HEADER & WARM AMBER GLOW) */}
-      <section className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#121215] border border-neutral-800/80 shadow-2xl">
-        {/* Rich Warm Amber/Orange Radial Atmosphere */}
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_15%,_rgba(234,88,12,0.48)_0%,_rgba(154,52,18,0.22)_40%,_rgba(18,18,21,0)_75%)]" />
+    <div className="space-y-12 sm:space-y-16">
+      {/* 1. HERO POSTER CONTAINER (EDITORIAL MAGAZINE STYLE WITH GIANT BACKGROUND "PORTFOLIO") */}
+      <section className="relative w-full rounded-[24px] sm:rounded-[32px] overflow-hidden bg-[#070709] border border-neutral-800/80 shadow-2xl">
+        {/* Deep Crimson Ambient Radial Glow behind the cutout portrait */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,_rgba(220,38,38,0.35)_0%,_rgba(153,27,27,0.18)_35%,_rgba(7,7,9,0)_72%)]" />
 
-        {/* Integrated Top Navigation inside the Hero Container */}
-        <Navbar embedded={true} />
+        {/* Integrated Top Navigation Header */}
+        <div className="relative z-40 pt-5 sm:pt-6 px-6 sm:px-10 flex items-center justify-between border-b border-white/5 pb-4">
+          {/* Top Left: Role Titles */}
+          <div className="flex flex-col text-left select-none">
+            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-red-500 uppercase">
+              SOFTWARE ARCHITECT
+            </span>
+            <span className="text-[9px] sm:text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
+              DIGITAL CREATOR
+            </span>
+          </div>
 
-        {/* Hero Body Content */}
-        <div className="relative z-10 px-6 sm:px-12 md:px-14 pt-10 sm:pt-16 pb-10 sm:pb-14 flex flex-col justify-between min-h-[520px] sm:min-h-[580px]">
-          {/* Main 3-Column Visual Layout (Headline, PNG Cutout Profile Image, Statement) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
-            {/* Left Column: Role & Title with entrance animation */}
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-7 text-xs sm:text-sm text-neutral-300">
+            {NAV_ITEMS.map((item) => {
+              const active = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`transition-colors tracking-wide ${
+                    active ? 'text-white font-semibold' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Top Right: Available for Freelance / Contract with red accent */}
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors group"
+          >
+            <span className="hidden sm:inline">AVAILABLE FOR FREELANCE</span>
+            <span className="sm:hidden">CONTACT</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
+        </div>
+
+        {/* Hero Body with Giant Background Typography & 3D Layered Composition */}
+        <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
+          
+          {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO") */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
+            <span className="font-display text-[23vw] sm:text-[21vw] lg:text-[240px] font-black uppercase tracking-tight text-[#880d1e] sm:text-[#a01a24] opacity-90 leading-none select-none text-center whitespace-nowrap transform scale-y-110 drop-shadow-[0_0_50px_rgba(220,38,38,0.25)]">
+              PORTFOLIO
+            </span>
+          </div>
+
+          {/* LAYER 1: THREE-COLUMN EDITORIAL CONTENT (Left Bio, Center Cutout Portrait, Right Stats) */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end flex-1">
+            
+            {/* Left Column: Greeting, Big Stacked Name, Headline, Bio, Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -25 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-4 space-y-2 z-20"
+              className="lg:col-span-4 space-y-4 pb-4 sm:pb-6 z-20 order-2 lg:order-1"
             >
-              <span className="text-xs sm:text-sm font-medium text-neutral-300 tracking-wide block">
-                Hey, I'm
-              </span>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
-                Titan<br />
-                Alfatah<span className="text-orange-500">.</span>
-              </h1>
+              <div className="space-y-1">
+                <span className="font-script text-2xl sm:text-3xl text-red-400 font-semibold italic block tracking-wide">
+                  Hello, I'm
+                </span>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[0.92]">
+                  {profile.fullName ? (
+                    profile.fullName.split(' ').map((word, i) => (
+                      <span key={i} className="block">{word}</span>
+                    ))
+                  ) : (
+                    <>
+                      <span className="block">TITAN</span>
+                      <span className="block">ALFATAH</span>
+                    </>
+                  )}
+                </h1>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-xs sm:text-sm font-bold text-red-500 uppercase tracking-wider font-mono">
+                  {profile.title || 'SOFTWARE ARCHITECT & UI/UX CREATOR'}
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xs font-normal">
+                  {profile.bioHeadline || 'I design and build stylish, user-focused web architectures and systems that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.'}
+                </p>
+              </div>
+
+              {/* Status Pill Badge */}
+              <div className="pt-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-950/40 border border-red-800/40 text-[10px] sm:text-[11px] font-mono text-neutral-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                  <span># AVAILABLE WORLDWIDE</span>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Center Column: Cutout PNG Profile Photo without Card Box + Subtle Floating Animation & Feathered Bottom Edge */}
-            <div className="lg:col-span-4 flex justify-center items-end py-4 lg:py-0 relative select-none">
+            {/* Center Column: Portrait Cutout in front of "PORTFOLIO" with Smooth Feathered Bottom */}
+            <div className="lg:col-span-4 flex justify-center items-end relative z-10 select-none order-1 lg:order-2 h-full">
               <motion.div
                 initial={{ opacity: 0, scale: 0.94 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: [0, -8, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.15 },
-                  scale: { duration: 0.8, delay: 0.15 },
-                  y: { repeat: Infinity, duration: 6, ease: 'easeInOut' },
-                }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
                 className="relative flex items-end justify-center w-full"
               >
                 {profile?.avatarUrl ? (
@@ -96,18 +156,18 @@ export const HomePage: React.FC = () => {
                         maskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                         WebkitMaskImage: 'linear-gradient(to bottom, black 52%, rgba(0, 0, 0, 0.95) 68%, rgba(0, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.2) 94%, transparent 100%)',
                       }}
-                      className="w-auto h-72 sm:h-84 md:h-[390px] max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(234,88,12,0.3)] transition-all duration-300"
+                      className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain filter drop-shadow-[0_20px_45px_rgba(220,38,38,0.35)] transition-all duration-300"
                     />
                     {/* Soft progressive backdrop-blur overlay to feather the bottom edge */}
                     <div
-                      className="absolute inset-x-0 bottom-0 h-20 sm:h-28 pointer-events-none backdrop-blur-[4px]"
+                      className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none backdrop-blur-[3px]"
                       style={{
                         maskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
                         WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 40%, black 100%)',
                       }}
                     />
-                    {/* Soft ambient bottom gradient color fade matching hero background */}
-                    <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#121215] via-[#121215]/70 to-transparent pointer-events-none" />
+                    {/* Soft dark bottom fade seamlessly into the hero card base */}
+                    <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-[#070709] via-[#070709]/75 to-transparent pointer-events-none" />
                   </div>
                 ) : (
                   /* Pure Cutout Silhouette with Feathered Bottom */
@@ -116,10 +176,10 @@ export const HomePage: React.FC = () => {
                       maskImage: 'linear-gradient(to bottom, black 68%, rgba(0, 0, 0, 0.3) 88%, transparent 100%)',
                       WebkitMaskImage: 'linear-gradient(to bottom, black 68%, rgba(0, 0, 0, 0.3) 88%, transparent 100%)',
                     }}
-                    className="w-auto h-72 sm:h-84 md:h-[390px] flex items-end justify-center relative"
+                    className="w-auto h-80 sm:h-[420px] md:h-[480px] flex items-end justify-center relative"
                   >
                     <svg
-                      className="w-56 sm:w-68 h-72 sm:h-84 md:h-[390px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(234,88,12,0.2)]"
+                      className="w-64 sm:w-80 h-80 sm:h-[420px] md:h-[480px] text-neutral-800/80 drop-shadow-[0_15px_30px_rgba(220,38,38,0.2)]"
                       viewBox="0 0 200 240"
                       fill="currentColor"
                       xmlns="http://www.w3.org/2000/svg"
@@ -127,67 +187,95 @@ export const HomePage: React.FC = () => {
                       <path d="M100 20 C75 20, 55 40, 55 68 C55 95, 75 115, 100 115 C125 115, 145 95, 145 68 C145 40, 125 20, 100 20 Z" />
                       <path d="M25 240 C25 170, 55 140, 100 140 C145 140, 175 170, 175 240 Z" />
                     </svg>
-                    <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#121215] to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070709] to-transparent pointer-events-none" />
                   </div>
                 )}
               </motion.div>
             </div>
 
-            {/* Right Column: Editorial Quote & Philosophy */}
+            {/* Right Column: Star Quote & Stacked Numerical Stats */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 25 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-4 lg:pl-6 space-y-3 z-20"
+              className="lg:col-span-4 space-y-6 pb-4 sm:pb-6 z-20 order-3 lg:pl-6"
             >
-              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
-                Great architecture should feel invisible.
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                From scalable cloud systems to high-performance web applications, I design and engineer software that connects, performs, and converts.
-              </p>
-            </motion.div>
-          </div>
+              {/* Star Quote */}
+              <div className="flex items-start gap-3 max-w-[260px]">
+                <div className="w-6 h-6 rounded-full border border-red-800/50 flex items-center justify-center shrink-0 text-red-500 text-xs">
+                  ✦
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-300 leading-snug font-sans">
+                  Turning ideas into powerful digital experiences.
+                </p>
+              </div>
 
-          {/* Bottom Hero Grid: 4 Numbered Specializations Staggered */}
-          <div className="pt-12 sm:pt-16 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {SPECIALIZATIONS.map((spec, idx) => (
-              <motion.div
-                key={spec.num}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.35 + idx * 0.1 }}
-                className="space-y-1"
-              >
-                <span className="text-[11px] font-mono text-orange-500 font-bold block">
-                  {spec.num}
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-white tracking-tight block">
-                  {spec.label}
-                </span>
-              </motion.div>
-            ))}
+              {/* Stacked Numerical Stats with Clean Dividers */}
+              <div className="space-y-4 pt-4 border-t border-white/10 max-w-[220px]">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                    3+
+                  </span>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
+                    YEARS<br />EXPERIENCE
+                  </span>
+                </div>
+
+                <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
+                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                    40+
+                  </span>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
+                    PROJECTS<br />COMPLETED
+                  </span>
+                </div>
+
+                <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
+                  <span className="text-3xl sm:text-4xl font-black text-red-500 font-mono tracking-tight">
+                    20+
+                  </span>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
+                    HAPPY<br />CLIENTS
+                  </span>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 2. INFINITE GLIDING MARQUEE TICKER (ANIMATED ECOSYSTEM) */}
-      <section className="pt-2">
+      {/* 2. SECTION DIVIDER: "SELECTED PROJECTS" */}
+      <div className="flex items-center justify-between pt-2 pb-2 border-b border-neutral-800/80">
+        <span className="text-xs sm:text-sm font-mono uppercase tracking-widest text-neutral-200 font-bold">
+          SELECTED PROJECTS
+        </span>
+        <div className="flex-1 mx-6 h-[1px] bg-neutral-800/80 hidden sm:block" />
+        <Link
+          to="/projects"
+          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white transition-colors group"
+        >
+          <span>VIEW ALL PROJECTS</span>
+          <ArrowUpRight className="w-4 h-4 text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </Link>
+      </div>
+
+      {/* 3. INFINITE GLIDING MARQUEE TICKER (ANIMATED ECOSYSTEM) */}
+      <section className="pt-0">
         <MarqueeTicker />
       </section>
 
-      {/* 3. "BEHIND THE ARCHITECTURE" SECTION (SCROLL REVEAL) */}
+      {/* 4. "BEHIND THE ARCHITECTURE" SECTION (SCROLL REVEAL) */}
       <motion.section
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="pt-4 sm:pt-8"
+        className="pt-2 sm:pt-4"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left Title */}
           <div className="lg:col-span-7 space-y-3">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-orange-500 block">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-red-500 block">
               Behind the Architecture
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
@@ -199,14 +287,14 @@ export const HomePage: React.FC = () => {
           {/* Right Description & Action */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              I'm a software architect focused on building clean, intuitive interfaces that solve real-world problems. Based in Indonesia, engineering with global production rigor.
+              I'm a software architect and UI/UX creator focused on building clean, intuitive interfaces that solve real-world problems. Engineering with global production rigor.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <span className="text-xs font-mono text-neutral-400">
                 Let's Build Something Meaningful Together
               </span>
-              <PillButton to="/contact" variant="orange">
+              <PillButton to="/contact" variant="red">
                 Get in touch
               </PillButton>
             </div>
@@ -214,7 +302,7 @@ export const HomePage: React.FC = () => {
         </div>
       </motion.section>
 
-      {/* 4. REAL SHOWCASE WORK (ANIMATED ON SCROLL & HOVER) */}
+      {/* 5. REAL SHOWCASE WORK (ANIMATED ON SCROLL & HOVER) */}
       <section className="space-y-6 pt-4">
         <motion.div
           initial={{ opacity: 0 }}

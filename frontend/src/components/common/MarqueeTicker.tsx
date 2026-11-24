@@ -46,7 +46,7 @@ export const MarqueeTicker: React.FC = () => {
               className="flex items-center gap-8 text-xs sm:text-sm font-mono font-medium text-neutral-300 hover:text-white transition-colors cursor-default whitespace-nowrap"
             >
               <span>{item}</span>
-              <span className="text-orange-500/70 text-xs">✦</span>
+              <span className="text-red-500/80 text-xs">✦</span>
             </div>
           ))}
         </motion.div>
