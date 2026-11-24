@@ -33,7 +33,9 @@ export const JournalPage: React.FC = () => {
       {loading ? (
         <p className="text-xs font-mono text-neutral-500 py-16 text-center">Loading articles...</p>
       ) : articles.length === 0 ? (
-        <p className="text-xs font-mono text-neutral-500 py-16 text-center">No articles published yet.</p>
+        <div className="p-8 sm:p-12 rounded-3xl bg-[#121215] border border-neutral-800 text-center text-xs font-mono text-neutral-400">
+          Belum ada artikel atau jurnal yang dipublikasikan.
+        </div>
       ) : (
         <div className="space-y-6">
           {articles.map((art) => (

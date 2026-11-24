@@ -32,7 +32,9 @@ export const GalleryPage: React.FC = () => {
       {loading ? (
         <p className="text-xs font-mono text-neutral-500 py-16 text-center">Loading gallery...</p>
       ) : items.length === 0 ? (
-        <p className="text-xs font-mono text-neutral-500 py-16 text-center">No photos in archive.</p>
+        <div className="p-8 sm:p-12 rounded-3xl bg-[#121215] border border-neutral-800 text-center text-xs font-mono text-neutral-400">
+          Belum ada foto dalam galeri dokumentasi.
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {items.map((item) => (

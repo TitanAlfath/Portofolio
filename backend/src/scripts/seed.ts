@@ -38,40 +38,27 @@ async function main() {
       "Dalam perjalanan profesional dan akademik, saya telah memimpin tim pengembang, merancang fondasi arsitektur mission-critical, serta aktif berkontribusi dalam riset rekayasa perangkat lunak.",
       "Prinsip utama saya dalam rekayasa adalah kejernihan arsitektur (architectural clarity), performa tanpa kompromi, dan penciptaan nilai nyata bagi ekosistem pengguna melalui kode yang bersih dan teruji."
     ],
-    education: [
-      {
-        institution: "Institut Teknologi Sepuluh Nopember (ITS)",
-        degree: "Sarjana Teknik (S.T.) / S1",
-        major: "Teknik Informatika / Software Engineering",
-        startYear: "2020",
-        endYear: "2024",
-        achievements: [
-          "Lulusan berpredikat Sangat Memuaskan dengan fokus riset Sistem Terdistribusi",
-          "Penerima Beasiswa Prestasi & Asisten Dosen Rekayasa Perangkat Lunak Lanjut"
-        ]
-      }
-    ],
+    education: [],
     technicalSkills: {
       languages: ["TypeScript", "JavaScript", "Go (Golang)", "Python", "SQL", "HTML/CSS"],
-      frameworks: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "Next.js", "Gin", "Vite"],
-      cloudAndDevOps: ["Google Cloud Platform", "Firebase", "Docker", "Kubernetes", "Vercel", "CI/CD GitHub Actions"],
-      architectureAndDatabases: ["PostgreSQL", "Firestore", "Redis", "Distributed Event-Driven Architecture", "REST API"],
+      frameworks: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "Next.js", "Vite"],
+      cloudAndDevOps: ["Google Cloud Platform", "Firebase", "Docker", "Kubernetes", "Vercel"],
+      architectureAndDatabases: ["PostgreSQL", "Firestore", "Redis", "Distributed Systems", "REST API"],
       toolsAndMethods: ["Git/GitHub", "Domain-Driven Design (DDD)", "Microservices", "TDD"]
     },
     interests: [
       "Distributed Systems & Cloud Computing",
       "High-Performance Web Architectures",
-      "Application Security & Zero-Trust",
-      "Open-Source Software Engineering",
-      "Tech Leadership & Engineering Management"
+      "Application Security & Zero-Trust"
     ],
     socialLinks: {
       github: "https://github.com/titanalfatah",
       linkedin: "https://linkedin.com/in/titanalfatah",
       twitter: "https://twitter.com/titanalfatah",
-      email: "titan.alfatah@example.com",
+      email: "contact@titanalfatah.com",
       resumeUrl: "#"
     },
+    avatarUrl: "",
     maintenanceMode: false,
     updatedAt: admin.firestore.FieldValue.serverTimestamp()
   });

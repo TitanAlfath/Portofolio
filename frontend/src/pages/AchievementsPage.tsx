@@ -28,7 +28,7 @@ export const AchievementsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-12 sm:space-y-16">
       <SectionHeading
         kicker="Rekognisi"
         title="Sertifikasi & Penghargaan"
@@ -36,76 +36,78 @@ export const AchievementsPage: React.FC = () => {
       />
 
       {loading ? (
-        <p className="text-xs font-mono text-neutral-400">Loading...</p>
+        <p className="text-xs font-mono text-neutral-400 py-16 text-center">Loading...</p>
       ) : (
         <div className="space-y-12">
           {/* Certificates */}
           <section className="space-y-6">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800 pb-2">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold border-b border-neutral-800 pb-3">
               Sertifikasi
             </h2>
-            <div className="space-y-6">
-              {certificates.map((cert) => (
-                <div key={cert.id} className="space-y-1">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                      {cert.title}
-                    </h3>
-                    <span className="text-xs font-mono text-neutral-400">
-                      {cert.issueDate}
-                    </span>
+            {certificates.length === 0 ? (
+              <div className="p-8 sm:p-12 rounded-3xl bg-[#121215] border border-neutral-800 text-center text-xs font-mono text-neutral-400">
+                Belum ada sertifikasi yang ditambahkan.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {certificates.map((cert) => (
+                  <div key={cert.id} className="p-6 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-mono text-orange-500 font-semibold">{cert.issueDate}</span>
+                      {cert.credentialId && (
+                        <span className="text-[11px] font-mono text-neutral-500">ID: {cert.credentialId}</span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-bold text-white">{cert.title}</h3>
+                    <p className="text-xs font-mono text-neutral-400">Diterbitkan oleh {cert.issuer}</p>
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-neutral-800">
+                      <span className="text-[11px] font-mono text-neutral-400">{cert.skills.join(', ')}</span>
+                      {cert.credentialUrl && (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[11px] font-mono text-orange-400 hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>Verifikasi</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <p className="text-xs text-neutral-500">
-                    Diterbitkan oleh {cert.issuer}
-                    {cert.credentialId && ` · ID: ${cert.credentialId}`}
-                  </p>
-                  <div className="flex items-center gap-3 text-xs pt-0.5">
-                    <span className="text-[11px] font-mono text-neutral-400">
-                      {cert.skills.join(', ')}
-                    </span>
-                    {cert.credentialUrl && (
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="editorial-link text-[11px] font-mono text-neutral-600 dark:text-neutral-300 inline-flex items-center gap-1"
-                      >
-                        <span>Verifikasi</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* Awards & Competitions */}
-          <section className="space-y-6">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 border-b border-neutral-200 dark:border-neutral-800 pb-2">
-              Penghargaan & Kompetisi
+          {/* Achievements */}
+          <section className="space-y-6 pt-4">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold border-b border-neutral-800 pb-3">
+              Penghargaan & Rekognisi
             </h2>
-            <div className="space-y-6">
-              {achievements.map((ach) => (
-                <div key={ach.id} className="space-y-1">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                      {ach.title}
-                    </h3>
-                    <span className="text-xs font-mono text-neutral-400">
-                      {ach.date}
-                    </span>
+            {achievements.length === 0 ? (
+              <div className="p-8 sm:p-12 rounded-3xl bg-[#121215] border border-neutral-800 text-center text-xs font-mono text-neutral-400">
+                Belum ada penghargaan yang ditambahkan.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {achievements.map((ach) => (
+                  <div key={ach.id} className="p-6 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-mono text-orange-500 font-semibold">{ach.date}</span>
+                      {ach.rank && (
+                        <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/30">
+                          {ach.rank}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-bold text-white">{ach.title}</h3>
+                    <p className="text-xs font-mono text-neutral-400">{ach.event} · {ach.issuer}</p>
+                    <p className="text-xs text-neutral-300 leading-relaxed pt-1">{ach.description}</p>
                   </div>
-                  <p className="text-xs text-neutral-500">
-                    {ach.event} · {ach.issuer}
-                    {ach.rank && ` (${ach.rank})`}
-                  </p>
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pt-0.5">
-                    {ach.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </section>
         </div>
       )}

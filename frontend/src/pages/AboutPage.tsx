@@ -6,14 +6,14 @@ import { SectionHeading } from '../components/common/SectionHeading.js';
 import { PillButton } from '../components/common/PillButton.js';
 
 export const AboutPage: React.FC = () => {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadProfile() {
       try {
         const data = await api.getProfile();
-        setProfile(data);
+        if (data) setProfile(data);
       } catch (err) {
         console.error('Failed to load profile data:', err);
       } finally {
@@ -22,14 +22,6 @@ export const AboutPage: React.FC = () => {
     }
     loadProfile();
   }, []);
-
-  if (loading) {
-    return (
-      <div className="py-24 text-center font-mono text-xs text-neutral-500">
-        Loading biography...
-      </div>
-    );
-  }
 
   const skillGroups = profile?.technicalSkills ? [
     { category: 'Languages', items: profile.technicalSkills.languages || [] },
@@ -58,7 +50,7 @@ export const AboutPage: React.FC = () => {
           Editorial Profile
         </span>
         <div className="space-y-4 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-4xl">
-          {profile?.aboutParagraphs.map((para, i) => (
+          {profile?.aboutParagraphs?.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
         </div>
@@ -70,45 +62,47 @@ export const AboutPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Education */}
-      <section className="space-y-6 pt-4">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold border-b border-neutral-800 pb-3">
-          Academic Foundations
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {profile?.education.map((edu, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-3"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-mono text-orange-500 font-bold">
-                  {edu.startYear} – {edu.endYear}
-                </span>
-                <span className="text-xs font-mono text-neutral-500">
-                  GPA / Formal Degree
-                </span>
+      {/* Education - Render only if real education data has been added via CMS */}
+      {profile?.education && profile.education.length > 0 && (
+        <section className="space-y-6 pt-4">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold border-b border-neutral-800 pb-3">
+            Academic Foundations
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {profile.education.map((edu, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-3xl bg-[#121215] border border-neutral-800/80 space-y-3"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-mono text-orange-500 font-bold">
+                    {edu.startYear} – {edu.endYear}
+                  </span>
+                  <span className="text-xs font-mono text-neutral-500">
+                    Formal Degree
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-white">
+                  {edu.institution}
+                </h3>
+                <p className="text-xs font-mono text-neutral-400">
+                  {edu.degree} · {edu.major}
+                </p>
+                {edu.achievements && edu.achievements.length > 0 && (
+                  <ul className="text-xs text-neutral-400 space-y-1 pt-2 border-t border-neutral-800">
+                    {edu.achievements.map((item, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        <span className="text-orange-500">›</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-white">
-                {edu.institution}
-              </h3>
-              <p className="text-xs font-mono text-neutral-400">
-                {edu.degree} · {edu.major}
-              </p>
-              {edu.achievements && edu.achievements.length > 0 && (
-                <ul className="text-xs text-neutral-400 space-y-1 pt-2 border-t border-neutral-800">
-                  {edu.achievements.map((item, i) => (
-                    <li key={i} className="flex items-start gap-1.5">
-                      <span className="text-orange-500">›</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Technical Skills */}
       <section className="space-y-6 pt-4">
