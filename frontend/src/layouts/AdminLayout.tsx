@@ -41,23 +41,29 @@ export const AdminLayout: React.FC = () => {
   // Redirect to login if unauthenticated
   if (!isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090A0F] p-6">
-        <div className="max-w-md w-full p-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] rounded-2xl text-center space-y-6 shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+      <div className="min-h-screen flex items-center justify-center bg-[#08080A] text-[#F1F1F4] p-6 relative">
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(234,88,12,0.15)_0%,_transparent_70%)]" />
+        <div className="max-w-md w-full p-8 sm:p-10 border border-neutral-800 bg-[#121215] rounded-[32px] text-center space-y-6 shadow-2xl relative z-10">
+          <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-400 border border-orange-500/20 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Akses CMS Dibatasi</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 font-mono">
-              Otentikasi kredensial administrator diperlukan untuk mengelola data.
+          <div className="space-y-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Access Restricted</h2>
+            <p className="text-xs text-neutral-400 font-mono leading-relaxed">
+              Administrator verification required to access the Content Management System.
             </p>
           </div>
           <Link
             to="/admin/login"
-            className="block w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-mono text-xs uppercase font-bold tracking-wider hover:opacity-90"
+            className="block w-full py-3 px-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase font-bold tracking-wider transition-colors shadow-lg shadow-orange-500/20"
           >
-            Masuk ke Admin Portal
+            Authenticate in Admin Portal →
           </Link>
+          <div>
+            <Link to="/" className="text-xs font-mono text-neutral-500 hover:text-white transition-colors">
+              ← Return to public website
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -69,16 +75,16 @@ export const AdminLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-[#090A0F] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex bg-[#08080A] text-[#F1F1F4]">
       {/* Desktop Sidebar */}
-      <aside className="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11131A] flex flex-col justify-between hidden lg:flex sticky top-0 h-screen shrink-0">
+      <aside className="w-64 border-r border-neutral-800/80 bg-[#121215] flex flex-col justify-between hidden lg:flex sticky top-0 h-screen shrink-0">
         <div>
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 dark:border-slate-800">
+          <div className="p-6 border-b border-neutral-800/80">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="font-bold text-sm tracking-tight">TITAN CMS</h1>
-                <p className="text-[11px] font-mono text-slate-500">Admin Control Center</p>
+                <h1 className="font-bold text-sm tracking-tight text-white">TITAN CMS</h1>
+                <p className="text-[11px] font-mono text-neutral-400">Content Control Center</p>
               </div>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Admin Active" />
             </div>
@@ -93,10 +99,10 @@ export const AdminLayout: React.FC = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-colors ${
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium tracking-wide transition-colors ${
                     isActive
-                      ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-bold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40'
+                      ? 'bg-orange-500/10 text-orange-400 border border-orange-500/30 font-bold'
+                      : 'text-neutral-400 hover:text-white hover:bg-neutral-900'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -108,21 +114,21 @@ export const AdminLayout: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div className="p-4 border-t border-neutral-800/80 space-y-2">
           <Link
             to="/"
             target="_blank"
-            className="flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+            className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-mono text-neutral-400 hover:text-white transition-colors"
           >
-            <span>Website Publik</span>
+            <span>Public Website</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-950/30 transition-colors"
           >
             <LogOut className="w-4 h-4" />
-            <span>Keluar (Logout)</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
@@ -130,17 +136,17 @@ export const AdminLayout: React.FC = () => {
       {/* Mobile Drawer Overlay */}
       {mobileSidebarOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex"
+          className="lg:hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex"
           onClick={() => setMobileSidebarOpen(false)}
         >
           <div
-            className="w-72 bg-white dark:bg-[#11131A] h-full flex flex-col justify-between p-6 shadow-2xl space-y-4"
+            className="w-72 bg-[#121215] border-r border-neutral-800 h-full flex flex-col justify-between p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-                <span className="font-bold text-sm font-mono">TITAN CMS</span>
-                <button onClick={() => setMobileSidebarOpen(false)} className="p-1">
+              <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
+                <span className="font-bold text-sm font-mono text-white">TITAN CMS</span>
+                <button onClick={() => setMobileSidebarOpen(false)} className="p-1 text-neutral-400 hover:text-white">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -156,8 +162,8 @@ export const AdminLayout: React.FC = () => {
                       onClick={() => setMobileSidebarOpen(false)}
                       className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium ${
                         isActive
-                          ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-bold'
-                          : 'text-slate-600 dark:text-slate-400'
+                          ? 'bg-orange-500/10 text-orange-400 border border-orange-500/30 font-bold'
+                          : 'text-neutral-400 hover:text-white'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -170,10 +176,10 @@ export const AdminLayout: React.FC = () => {
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium text-rose-600 bg-rose-50 dark:bg-rose-950/30"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium text-rose-400 bg-rose-950/30"
             >
               <LogOut className="w-4 h-4" />
-              <span>Keluar (Logout)</span>
+              <span>Sign Out</span>
             </button>
           </div>
         </div>
@@ -182,15 +188,15 @@ export const AdminLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-h-screen min-w-0 overflow-x-hidden">
         {/* Top Navbar */}
-        <header className="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#11131A]/80 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 border-b border-neutral-800/80 bg-[#121215]/80 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800"
+              className="lg:hidden p-2 rounded-xl border border-neutral-800 text-neutral-300"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hidden sm:inline-block">
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hidden sm:inline-block">
               Role: System Administrator
             </span>
           </div>
@@ -198,9 +204,9 @@ export const AdminLayout: React.FC = () => {
             <Link
               to="/"
               target="_blank"
-              className="text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-1.5"
+              className="text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors"
             >
-              <span>Lihat Website</span>
+              <span>View Live Website</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>

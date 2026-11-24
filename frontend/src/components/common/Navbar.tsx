@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { PillButton } from './PillButton.js';
-import { useAuth } from '../../hooks/useAuth.js';
 
 export const NAV_ITEMS = [
   { label: 'Home', path: '/' },
@@ -18,7 +17,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ embedded = false }) => {
   const location = useLocation();
-  const { isAdmin } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -48,11 +46,6 @@ export const Navbar: React.FC<NavbarProps> = ({ embedded = false }) => {
               </Link>
             );
           })}
-          {isAdmin && (
-            <Link to="/admin" className="text-xs font-mono text-orange-400 hover:underline">
-              CMS
-            </Link>
-          )}
         </nav>
 
         {/* Action Button: Capsule pill button with orange circle arrow */}
@@ -88,15 +81,6 @@ export const Navbar: React.FC<NavbarProps> = ({ embedded = false }) => {
                 {item.label}
               </Link>
             ))}
-            {isAdmin && (
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="block text-sm font-mono text-orange-400"
-              >
-                Admin Dashboard
-              </Link>
-            )}
           </div>
           <div className="pt-2">
             <PillButton to="/contact" variant="white" className="w-full justify-between">
