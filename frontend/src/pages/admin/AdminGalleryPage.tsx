@@ -175,13 +175,13 @@ export const AdminGalleryPage: React.FC = () => {
                   <select
                     value={editingItem.category || 'Conference'}
                     onChange={(e: any) => setEditingItem({ ...editingItem, category: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                    className="w-full p-2.5 rounded-xl border border-neutral-800 bg-[#121215] text-white focus:outline-none focus:border-orange-500"
                   >
-                    <option value="Conference">Conference</option>
-                    <option value="Field Work">Field Work</option>
-                    <option value="Hackathon">Hackathon</option>
-                    <option value="Project Demo">Project Demo</option>
-                    <option value="Leadership">Leadership</option>
+                    <option value="Conference" className="bg-[#1a1a1f] text-white">Conference</option>
+                    <option value="Field Work" className="bg-[#1a1a1f] text-white">Field Work</option>
+                    <option value="Hackathon" className="bg-[#1a1a1f] text-white">Hackathon</option>
+                    <option value="Project Demo" className="bg-[#1a1a1f] text-white">Project Demo</option>
+                    <option value="Leadership" className="bg-[#1a1a1f] text-white">Leadership</option>
                   </select>
                 </div>
                 <div className="space-y-1">

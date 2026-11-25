@@ -176,11 +176,11 @@ export const AdminOrganizationsPage: React.FC = () => {
                   <select
                     value={editingOrg.type || 'Leadership'}
                     onChange={(e: any) => setEditingOrg({ ...editingOrg, type: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                    className="w-full p-2.5 rounded-xl border border-neutral-800 bg-[#121215] text-white focus:outline-none focus:border-orange-500"
                   >
-                    <option value="Leadership">Leadership</option>
-                    <option value="Committee">Committee</option>
-                    <option value="Volunteering">Volunteering</option>
+                    <option value="Leadership" className="bg-[#1a1a1f] text-white">Leadership</option>
+                    <option value="Committee" className="bg-[#1a1a1f] text-white">Committee</option>
+                    <option value="Volunteering" className="bg-[#1a1a1f] text-white">Volunteering</option>
                   </select>
                 </div>
               </div>

@@ -178,12 +178,12 @@ export const AdminExperiencesPage: React.FC = () => {
                   <select
                     value={editingExp.type || 'Full-time'}
                     onChange={(e: any) => setEditingExp({ ...editingExp, type: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                    className="w-full p-2.5 rounded-xl border border-neutral-800 bg-[#121215] text-white focus:outline-none focus:border-orange-500"
                   >
-                    <option value="Full-time">Full-time</option>
-                    <option value="Contract">Contract</option>
-                    <option value="Internship">Internship</option>
-                    <option value="Part-time">Part-time</option>
+                    <option value="Full-time" className="bg-[#1a1a1f] text-white">Full-time</option>
+                    <option value="Contract" className="bg-[#1a1a1f] text-white">Contract</option>
+                    <option value="Internship" className="bg-[#1a1a1f] text-white">Internship</option>
+                    <option value="Part-time" className="bg-[#1a1a1f] text-white">Part-time</option>
                   </select>
                 </div>
               </div>

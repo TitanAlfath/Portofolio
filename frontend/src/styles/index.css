@@ -59,6 +59,25 @@ input:-webkit-autofill:active {
   caret-color: #FFFFFF !important;
   transition: background-color 50000s ease-in-out 0s;
 }
+
+/* Fix dropdown select & option styling across all operating systems & browsers */
+select {
+  background-color: #121215 !important;
+  color: #FFFFFF !important;
+}
+
+select option {
+  background-color: #1a1a1f !important;
+  color: #FFFFFF !important;
+  padding: 8px 12px !important;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: #27272a !important;
+  color: #EA580C !important;
+}
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

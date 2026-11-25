@@ -126,10 +126,10 @@ export const ContactPage: React.FC = () => {
               onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
               className="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-neutral-800 text-white focus:outline-none focus:border-orange-500 transition-colors"
             >
-              <option value="Project Collaboration">Project Collaboration</option>
-              <option value="System Architecture Consultation">System Architecture Consultation</option>
-              <option value="Speaking or Workshop">Speaking or Workshop</option>
-              <option value="General Inquiry">General Inquiry</option>
+              <option value="Project Collaboration" className="bg-[#1a1a1f] text-white">Project Collaboration</option>
+              <option value="System Architecture Consultation" className="bg-[#1a1a1f] text-white">System Architecture Consultation</option>
+              <option value="Speaking or Workshop" className="bg-[#1a1a1f] text-white">Speaking or Workshop</option>
+              <option value="General Inquiry" className="bg-[#1a1a1f] text-white">General Inquiry</option>
             </select>
           </div>
 

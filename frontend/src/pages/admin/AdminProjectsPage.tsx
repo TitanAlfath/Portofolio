@@ -229,13 +229,13 @@ export const AdminProjectsPage: React.FC = () => {
                   <select
                     value={editingProject.category || 'Full-Stack'}
                     onChange={(e: any) => setEditingProject({ ...editingProject, category: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                    className="w-full p-2.5 rounded-xl border border-neutral-800 bg-[#121215] text-white focus:outline-none focus:border-orange-500"
                   >
-                    <option value="Full-Stack">Full-Stack</option>
-                    <option value="Systems & Backend">Systems & Backend</option>
-                    <option value="Mobile">Mobile</option>
-                    <option value="Cloud & DevOps">Cloud & DevOps</option>
-                    <option value="Research">Research</option>
+                    <option value="Full-Stack" className="bg-[#1a1a1f] text-white">Full-Stack</option>
+                    <option value="Systems & Backend" className="bg-[#1a1a1f] text-white">Systems & Backend</option>
+                    <option value="Mobile" className="bg-[#1a1a1f] text-white">Mobile</option>
+                    <option value="Cloud & DevOps" className="bg-[#1a1a1f] text-white">Cloud & DevOps</option>
+                    <option value="Research" className="bg-[#1a1a1f] text-white">Research</option>
                   </select>
                 </div>
                 <div className="space-y-1">
@@ -243,11 +243,11 @@ export const AdminProjectsPage: React.FC = () => {
                   <select
                     value={editingProject.status || 'Production'}
                     onChange={(e: any) => setEditingProject({ ...editingProject, status: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                    className="w-full p-2.5 rounded-xl border border-neutral-800 bg-[#121215] text-white focus:outline-none focus:border-orange-500"
                   >
-                    <option value="In Development">In Development</option>
-                    <option value="Production">Production</option>
-                    <option value="Archived">Archived</option>
+                    <option value="In Development" className="bg-[#1a1a1f] text-white">In Development</option>
+                    <option value="Production" className="bg-[#1a1a1f] text-white">Production</option>
+                    <option value="Archived" className="bg-[#1a1a1f] text-white">Archived</option>
                   </select>
                 </div>
               </div>
