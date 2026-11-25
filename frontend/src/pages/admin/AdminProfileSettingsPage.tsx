@@ -138,26 +138,15 @@ export const AdminProfileSettingsPage: React.FC = () => {
 
               {profile.avatarUrl ? (
                 <div className="relative flex items-end justify-center w-full z-10">
-                  {/* Primary sharp photo with smooth feathered bottom */}
+                  {/* Clean cutout photo strictly following body contours — NO box/frame artifacts */}
                   <img
                     src={profile.avatarUrl}
                     alt="Preview PNG"
                     style={{
-                      maskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
+                      maskImage: 'linear-gradient(to bottom, black 65%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0.25) 88%, transparent 98%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 65%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0.25) 88%, transparent 98%)',
                     }}
-                    className="w-auto h-40 max-h-44 object-contain relative z-10 filter drop-shadow-[0_10px_25px_rgba(234,88,12,0.35)]"
-                  />
-                  {/* Soft blurred bottom fade on the photo itself — ZERO side frames / boxes */}
-                  <img
-                    src={profile.avatarUrl}
-                    alt=""
-                    aria-hidden="true"
-                    style={{
-                      maskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
-                    }}
-                    className="absolute inset-0 w-full h-full object-contain filter blur-[5px] pointer-events-none select-none opacity-90"
+                    className="w-auto h-40 max-h-44 object-contain relative z-10 pointer-events-none select-none transition-all duration-300"
                   />
                 </div>
               ) : (

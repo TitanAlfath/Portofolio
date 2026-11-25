@@ -60,9 +60,7 @@ export const HomePage: React.FC = () => {
           <nav className="hidden md:flex items-center gap-7 text-xs sm:text-sm text-neutral-300">
             {NAV_ITEMS.map((item) => {
               const active = location.pathname === item.path;
-              const userProfile = profile && typeof profile === 'object' && profile.fullName ? profile : DEFAULT_FALLBACK_PROFILE;
-
-  return (
+              return (
                 <Link
                   key={item.path}
                   to={item.path}
@@ -85,6 +83,41 @@ export const HomePage: React.FC = () => {
             <span className="sm:hidden">CONTACT</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
+        </div>
+
+        {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO" - Responsive SVG, never cut off, rich orange) */}
+        <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0 px-2 sm:px-6">
+          <svg
+            viewBox="0 0 1200 220"
+            className="w-full h-auto max-h-[200px] sm:max-h-[250px] opacity-85 sm:opacity-95"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="portfolioOrangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#C2410C" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#EA580C" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#C2410C" stopOpacity="0.85" />
+              </linearGradient>
+            </defs>
+            <text
+              x="50%"
+              y="55%"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="url(#portfolioOrangeGrad)"
+              textLength="1180"
+              lengthAdjust="spacingAndGlyphs"
+              className="font-black uppercase tracking-tight select-none"
+              style={{
+                fontFamily: "'Inter', 'Montserrat', -apple-system, sans-serif",
+                fontWeight: 900,
+                fontSize: '185px',
+              }}
+            >
+              PORTFOLIO
+            </text>
+          </svg>
         </div>
 
         {/* Hero Body with Editorial Layout & Warm Ambient Glow */}
@@ -146,26 +179,15 @@ export const HomePage: React.FC = () => {
               >
                 {userProfile.avatarUrl ? (
                   <div className="relative flex items-end justify-center">
-                    {/* Primary sharp photo with smooth feathered bottom */}
+                    {/* Pure cutout photo strictly following body contours — NO box/frame artifacts */}
                     <img
                       src={userProfile.avatarUrl}
                       alt={userProfile.fullName || 'Titan Alfatah'}
                       style={{
-                        maskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, black 58%, rgba(0, 0, 0, 0.9) 72%, rgba(0, 0, 0, 0.4) 86%, transparent 98%)',
+                        maskImage: 'linear-gradient(to bottom, black 65%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0.3) 88%, transparent 98%)',
+                        WebkitMaskImage: 'linear-gradient(to bottom, black 65%, rgba(0, 0, 0, 0.8) 78%, rgba(0, 0, 0, 0.3) 88%, transparent 98%)',
                       }}
-                      className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain filter drop-shadow-[0_20px_45px_rgba(234,88,12,0.35)] transition-all duration-300"
-                    />
-                    {/* Soft blurred bottom fade on the photo itself — ZERO side frames / boxes */}
-                    <img
-                      src={userProfile.avatarUrl}
-                      alt=""
-                      aria-hidden="true"
-                      style={{
-                        maskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 88%, transparent 100%)',
-                      }}
-                      className="absolute inset-0 w-full h-full object-contain filter blur-[8px] pointer-events-none select-none opacity-90"
+                      className="w-auto h-80 sm:h-[420px] md:h-[480px] lg:h-[520px] max-w-full object-contain pointer-events-none select-none transition-all duration-300"
                     />
                   </div>
                 ) : (
