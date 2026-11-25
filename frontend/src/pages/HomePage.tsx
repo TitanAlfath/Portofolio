@@ -44,6 +44,24 @@ export const HomePage: React.FC = () => {
         {/* Deep Warm Ember / Orange Ambient Radial Glow behind the cutout portrait */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,_rgba(234,88,12,0.42)_0%,_rgba(180,60,10,0.22)_35%,_rgba(7,7,9,0)_72%)]" />
 
+        {/* MOBILE-ONLY: Photo as Elegant Ambient Background Watermark */}
+        {userProfile.avatarUrl && (
+          <div className="lg:hidden absolute inset-0 flex items-end justify-center pointer-events-none select-none overflow-hidden z-0">
+            <img
+              src={userProfile.avatarUrl}
+              alt=""
+              aria-hidden="true"
+              style={{
+                maskImage: 'linear-gradient(to bottom, black 35%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.15) 85%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, black 35%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.15) 85%, transparent 100%)',
+              }}
+              className="w-auto h-[460px] sm:h-[540px] max-w-none object-contain opacity-35 filter contrast-105"
+            />
+            {/* Dark gradient overlay on mobile for 100% crisp typography readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-[#070709]/40" />
+          </div>
+        )}
+
         {/* Integrated Top Navigation Header */}
         <div className="relative z-40 pt-5 sm:pt-6 px-6 sm:px-10 flex items-center justify-between border-b border-white/5 pb-4">
           {/* Top Left: Role Titles */}
@@ -96,7 +114,7 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-4 space-y-4 pb-4 sm:pb-6 z-20 order-2 lg:order-1"
+              className="lg:col-span-4 space-y-4 pb-2 sm:pb-4 lg:pb-6 z-20"
             >
               <div className="space-y-1">
                 <span className="font-script text-2xl sm:text-3xl text-orange-400 font-semibold italic block tracking-wide">
@@ -134,8 +152,8 @@ export const HomePage: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Center Column: Portrait Cutout in front of "PORTFOLIO" with Smooth Feathered Bottom */}
-            <div className="lg:col-span-4 flex justify-center items-end relative z-10 select-none order-1 lg:order-2 h-full">
+            {/* Center Column (Desktop Only): Sharp Portrait Cutout in front with Smooth Feathered Bottom */}
+            <div className="hidden lg:flex lg:col-span-4 justify-center items-end relative z-10 select-none h-full">
               <motion.div
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -184,7 +202,7 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, x: 25 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-4 space-y-6 pb-4 sm:pb-6 z-20 order-3 lg:pl-6"
+              className="lg:col-span-4 space-y-4 sm:space-y-6 pb-4 sm:pb-6 z-20 lg:pl-6"
             >
               {/* Star Quote */}
               <div className="flex items-start gap-3 max-w-[260px]">
@@ -196,32 +214,32 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              {/* Stacked Numerical Stats with Clean Dividers */}
-              <div className="space-y-4 pt-4 border-t border-white/10 max-w-[220px]">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
+              {/* Stacked / Responsive Numerical Stats with Clean Dividers */}
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:flex lg:flex-col lg:space-y-4 pt-4 border-t border-white/10 w-full lg:max-w-[220px]">
+                <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4">
+                  <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     3+
                   </span>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
-                    YEARS<br />EXPERIENCE
+                  <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
+                    YEARS<br className="hidden sm:inline" /> EXPERIENCE
                   </span>
                 </div>
 
-                <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
+                <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4 border-l lg:border-l-0 lg:border-t border-white/10 pl-2 lg:pl-0 lg:pt-4">
+                  <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     40+
                   </span>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
-                    PROJECTS<br />COMPLETED
+                  <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
+                    PROJECTS<br className="hidden sm:inline" /> COMPLETED
                   </span>
                 </div>
 
-                <div className="border-t border-white/10 pt-4 flex items-baseline justify-between gap-4">
-                  <span className="text-3xl sm:text-4xl font-black text-orange-500 font-mono tracking-tight">
+                <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4 border-l lg:border-l-0 lg:border-t border-white/10 pl-2 lg:pl-0 lg:pt-4">
+                  <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
                     20+
                   </span>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase text-neutral-400 text-right leading-tight">
-                    HAPPY<br />CLIENTS
+                  <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
+                    HAPPY<br className="hidden sm:inline" /> CLIENTS
                   </span>
                 </div>
               </div>
