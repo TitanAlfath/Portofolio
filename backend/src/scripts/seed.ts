@@ -31,7 +31,7 @@ async function main() {
   // Seed Settings / Global Profile
   await db.collection('settings').doc('global_profile').set({
     fullName: "Titan Alfatah",
-    title: "Senior Full-Stack Engineer & Software Architect",
+    title: "Full-Stack Engineer & Software Architect",
     bioHeadline: "Membangun sistem terdistribusi berskala besar, arsitektur cloud berkinerja tinggi, dan pengalaman digital dengan presisi rekayasa.",
     aboutParagraphs: [
       "Saya adalah seorang software engineer dan tech enthusiast dengan dedikasi mendalam pada perancangan sistem software yang tangguh, efisien, dan berskala tinggi.",

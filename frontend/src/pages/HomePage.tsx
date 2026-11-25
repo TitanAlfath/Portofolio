@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Plus, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Plus, Terminal, Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
 import { Project, UserProfile } from '../types/index.js';
@@ -15,6 +15,7 @@ export const HomePage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isAdmin } = useAuth();
 
   useEffect(() => {
@@ -64,13 +65,10 @@ export const HomePage: React.FC = () => {
 
         {/* Integrated Top Navigation Header */}
         <div className="relative z-40 pt-5 sm:pt-6 px-6 sm:px-10 flex items-center justify-between border-b border-white/5 pb-4">
-          {/* Top Left: Role Titles */}
-          <div className="flex flex-col text-left select-none">
+          {/* Top Left: Role Title */}
+          <div className="flex items-center text-left select-none">
             <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-orange-500 uppercase">
               SOFTWARE ARCHITECT
-            </span>
-            <span className="text-[9px] sm:text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
-              DIGITAL CREATOR
             </span>
           </div>
 
@@ -92,16 +90,57 @@ export const HomePage: React.FC = () => {
             })}
           </nav>
 
-          {/* Top Right: Available for Freelance / Contract with orange accent */}
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors group"
-          >
-            <span className="hidden sm:inline">AVAILABLE FOR FREELANCE</span>
-            <span className="sm:hidden">CONTACT</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+          {/* Top Right: Available for Freelance / Contract + Mobile Menu Button */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors group"
+            >
+              <span className="hidden sm:inline">AVAILABLE FOR FREELANCE</span>
+              <span className="sm:hidden">CONTACT</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-1.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/5 transition-colors focus:outline-none"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 text-orange-500" /> : <Menu className="w-5 h-5 text-neutral-300" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Dropdown Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden relative z-50 mx-4 sm:mx-6 mt-3 p-4 rounded-2xl bg-[#0e0e12]/95 backdrop-blur-xl border border-neutral-800 shadow-2xl space-y-2">
+            {NAV_ITEMS.map((item) => {
+              const active = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-3 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-colors ${
+                    active
+                      ? 'bg-orange-500/10 text-orange-400 font-bold'
+                      : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              to="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-xl text-xs font-mono uppercase tracking-wider text-orange-400 hover:text-orange-300 font-semibold"
+            >
+              Contact ↗
+            </Link>
+          </div>
+        )}
 
         {/* Hero Body with Editorial Layout & Warm Ambient Glow */}
         <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
@@ -109,7 +148,7 @@ export const HomePage: React.FC = () => {
           {/* THREE-COLUMN EDITORIAL CONTENT (Left Bio, Center Cutout Portrait, Right Stats) */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end flex-1">
             
-            {/* Left Column: Greeting, Big Stacked Name, Headline, Bio, Badge */}
+            {/* Left Column: Greeting, Big Stacked Name, Headline, Bio */}
             <motion.div
               initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
@@ -136,19 +175,13 @@ export const HomePage: React.FC = () => {
 
               <div className="space-y-2">
                 <p className="text-xs sm:text-sm font-bold text-orange-500 uppercase tracking-wider font-mono">
-                  {userProfile.title || 'SOFTWARE ARCHITECT & UI/UX CREATOR'}
+                  {(userProfile.title || 'FULL-STACK ENGINEER & SOFTWARE ARCHITECT')
+                    .replace(/senior\s+/gi, '')
+                    .toUpperCase()}
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xs font-normal">
-                  {userProfile.bioHeadline || 'I design and build stylish, user-focused web architectures and systems that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.'}
+                  {userProfile.bioHeadline || 'Membangun sistem terdistribusi berskala besar, arsitektur cloud berkinerja tinggi, dan pengalaman digital dengan presisi rekayasa.'}
                 </p>
-              </div>
-
-              {/* Status Pill Badge */}
-              <div className="pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-950/40 border border-orange-800/40 text-[10px] sm:text-[11px] font-mono text-neutral-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                  <span># AVAILABLE WORLDWIDE</span>
-                </div>
               </div>
             </motion.div>
 

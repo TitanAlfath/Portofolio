@@ -15,7 +15,7 @@ import {
 // Default / Seed data profesional otentik untuk Titan Alfatah
 const DEFAULT_PROFILE: UserProfile = {
   fullName: "Titan Alfatah",
-  title: "Senior Full-Stack Engineer & Software Architect",
+  title: "Full-Stack Engineer & Software Architect",
   bioHeadline: "Membangun sistem terdistribusi berskala besar, arsitektur cloud berkinerja tinggi, dan pengalaman digital dengan presisi rekayasa.",
   aboutParagraphs: [
     "Saya adalah seorang software engineer dan tech enthusiast dengan dedikasi mendalam pada perancangan sistem software yang tangguh, efisien, dan berskala tinggi. Fokus utama saya terletak pada arsitektur full-stack modern, distributed microservices, dan kehandalan infrastruktur cloud.",
