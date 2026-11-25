@@ -74,9 +74,20 @@ async function request<T = any>(endpoint: string, options: RequestInit = {}): Pr
 export const api = {
   // Public
   getProfile: async (): Promise<UserProfile> => {
+    const cached = localStorage.getItem('titan_profile_cache');
+    let cachedProfile: UserProfile | null = null;
+    if (cached) {
+      try {
+        cachedProfile = JSON.parse(cached);
+      } catch {}
+    }
+
     try {
       const data = await request('/profile');
       if (data && typeof data === 'object') {
+        if (!data.avatarUrl && cachedProfile?.avatarUrl) {
+          data.avatarUrl = cachedProfile.avatarUrl;
+        }
         localStorage.setItem('titan_profile_cache', JSON.stringify(data));
         return data;
       }
@@ -84,13 +95,7 @@ export const api = {
       console.warn('API /profile failed, falling back to local cache or defaults');
     }
 
-    const cached = localStorage.getItem('titan_profile_cache');
-    if (cached) {
-      try {
-        return JSON.parse(cached);
-      } catch {}
-    }
-    return DEFAULT_FALLBACK_PROFILE;
+    return cachedProfile || DEFAULT_FALLBACK_PROFILE;
   },
 
   getProjects: async (category?: string, search?: string) => {
@@ -99,10 +104,23 @@ export const api = {
       if (category && category !== 'All') params.append('category', category);
       if (search) params.append('search', search);
       const res = await request(`/projects?${params.toString()}`);
-      return Array.isArray(res) ? res : [];
+      if (Array.isArray(res)) {
+        if (res.length > 0) {
+          localStorage.setItem('titan_projects_cache', JSON.stringify(res));
+        }
+        return res;
+      }
     } catch {
-      return [];
+      console.warn('API /projects failed, checking local cache');
     }
+
+    const cached = localStorage.getItem('titan_projects_cache');
+    if (cached) {
+      try {
+        return JSON.parse(cached);
+      } catch {}
+    }
+    return [];
   },
 
   getProjectBySlug: (slug: string) => request(`/projects/${slug}`).catch(() => null),
