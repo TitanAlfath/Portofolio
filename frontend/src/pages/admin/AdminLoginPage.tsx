@@ -54,7 +54,7 @@ export const AdminLoginPage: React.FC = () => {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleLogin} className="space-y-4 text-xs font-mono">
+          <form onSubmit={handleLogin} autoComplete="off" className="space-y-4 text-xs font-mono">
             {error && (
               <div className="p-3.5 rounded-2xl bg-rose-950/40 text-rose-300 border border-rose-800 text-xs flex items-center gap-2.5">
                 <ShieldAlert className="w-4 h-4 shrink-0 text-rose-400" />
@@ -65,10 +65,13 @@ export const AdminLoginPage: React.FC = () => {
             <div className="space-y-1.5">
               <label className="text-neutral-400 font-medium">Email</label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="email"
+                  name="portal_email"
+                  id="portal_email"
                   required
+                  autoComplete="off"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder=""
@@ -80,10 +83,13 @@ export const AdminLoginPage: React.FC = () => {
             <div className="space-y-1.5">
               <label className="text-neutral-400 font-medium">Password</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="portal_pass_key"
+                  id="portal_pass_key"
                   required
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder=""

@@ -48,6 +48,17 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Override ugly browser autofill light-blue background and force dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #08080A inset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  caret-color: #FFFFFF !important;
+  transition: background-color 50000s ease-in-out 0s;
+}
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
