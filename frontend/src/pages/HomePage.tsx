@@ -85,41 +85,6 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        {/* LAYER 0: GIANT BACKGROUND CONDENSED TYPOGRAPHY ("PORTFOLIO" - Responsive SVG, never cut off, rich orange) */}
-        <div className="absolute inset-x-0 top-1/2 -translate-y-[52%] sm:-translate-y-1/2 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0 px-2 sm:px-6">
-          <svg
-            viewBox="0 0 1200 220"
-            className="w-full h-auto max-h-[200px] sm:max-h-[250px] opacity-85 sm:opacity-95"
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="portfolioOrangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#C2410C" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#EA580C" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#C2410C" stopOpacity="0.85" />
-              </linearGradient>
-            </defs>
-            <text
-              x="50%"
-              y="55%"
-              textAnchor="middle"
-              dominantBaseline="central"
-              fill="url(#portfolioOrangeGrad)"
-              textLength="1180"
-              lengthAdjust="spacingAndGlyphs"
-              className="font-black uppercase tracking-tight select-none"
-              style={{
-                fontFamily: "'Inter', 'Montserrat', -apple-system, sans-serif",
-                fontWeight: 900,
-                fontSize: '185px',
-              }}
-            >
-              PORTFOLIO
-            </text>
-          </svg>
-        </div>
-
         {/* Hero Body with Editorial Layout & Warm Ambient Glow */}
         <div className="relative z-10 px-6 sm:px-10 lg:px-12 pt-8 sm:pt-10 pb-6 sm:pb-8 min-h-[580px] sm:min-h-[640px] flex flex-col justify-between">
           
