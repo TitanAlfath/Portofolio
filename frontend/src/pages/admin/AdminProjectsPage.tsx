@@ -3,6 +3,7 @@ import { Plus, Trash2, Edit2, ExternalLink, Check, X } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Project } from '../../types/index.js';
 import { Badge } from '../../components/common/Badge.js';
+import { ImageUploadInput } from '../../components/admin/ImageUploadInput.js';
 
 export const AdminProjectsPage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -39,7 +40,7 @@ export const AdminProjectsPage: React.FC = () => {
       isFeatured: false,
       isPublished: true,
       order: projects.length + 1,
-      thumbnailUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+      thumbnailUrl: '',
       galleryUrls: [],
       demoUrl: '',
       githubUrl: '',
@@ -252,16 +253,14 @@ export const AdminProjectsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-slate-700 dark:text-slate-300">Thumbnail Image URL *</label>
-                <input
-                  type="text"
-                  required
-                  value={editingProject.thumbnailUrl || ''}
-                  onChange={(e) => setEditingProject({ ...editingProject, thumbnailUrl: e.target.value })}
-                  className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
-                />
-              </div>
+              <ImageUploadInput
+                label="Thumbnail Image"
+                required
+                value={editingProject.thumbnailUrl || ''}
+                onChange={(val) => setEditingProject({ ...editingProject, thumbnailUrl: val })}
+                placeholder="Pilih file dari komputer atau tempelkan URL..."
+                helperText="Upload gambar dari komputer Anda (PNG/JPG) atau masukkan URL web."
+              />
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">

@@ -3,6 +3,7 @@ import { Plus, Trash2, Edit2, Check, X, FileText } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Article } from '../../types/index.js';
 import { Badge } from '../../components/common/Badge.js';
+import { ImageUploadInput } from '../../components/admin/ImageUploadInput.js';
 
 export const AdminArticlesPage: React.FC = () => {
   const [articles, setArticles] = useState<Article[]>([]);
@@ -34,7 +35,7 @@ export const AdminArticlesPage: React.FC = () => {
       content: '## Pendahuluan\n\nTulis isi pemikiran teknis di sini...\n\n### Analisis Mendalam\n\n- Poin 1\n- Poin 2\n\n```typescript\nconsole.log("Hello Architecture");\n```\n\n## Kesimpulan\n\nRingkasan penutup.',
       category: 'System Design',
       tags: ['Architecture', 'Distributed Systems'],
-      coverImageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+      coverImageUrl: '',
       isPublished: true,
       readTimeMinutes: 5,
     });
@@ -225,15 +226,13 @@ export const AdminArticlesPage: React.FC = () => {
                     className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
                   />
                 </div>
-                <div className="space-y-1">
-                  <label className="text-slate-700 dark:text-slate-300">Cover Image URL</label>
-                  <input
-                    type="text"
-                    value={editingArticle.coverImageUrl || ''}
-                    onChange={(e) => setEditingArticle({ ...editingArticle, coverImageUrl: e.target.value })}
-                    className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
-                  />
-                </div>
+              <ImageUploadInput
+                label="Cover Image"
+                value={editingArticle.coverImageUrl || ''}
+                onChange={(val) => setEditingArticle({ ...editingArticle, coverImageUrl: val })}
+                placeholder="Pilih file dari komputer atau tempelkan URL..."
+                helperText="Upload gambar sampul artikel dari komputer Anda (PNG/JPG) atau masukkan URL web."
+              />
               </div>
 
               <div className="flex items-center gap-6 pt-2">

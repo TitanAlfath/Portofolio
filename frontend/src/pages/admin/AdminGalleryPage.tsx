@@ -3,6 +3,7 @@ import { Plus, Trash2, Edit2 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { GalleryItem } from '../../types/index.js';
 import { Badge } from '../../components/common/Badge.js';
+import { ImageUploadInput } from '../../components/admin/ImageUploadInput.js';
 
 export const AdminGalleryPage: React.FC = () => {
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
@@ -30,7 +31,7 @@ export const AdminGalleryPage: React.FC = () => {
     setEditingItem({
       title: '',
       caption: '',
-      imageUrl: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80',
+      imageUrl: '',
       category: 'Conference',
       date: '2023-10',
       location: 'Jakarta',
@@ -158,16 +159,14 @@ export const AdminGalleryPage: React.FC = () => {
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-slate-700 dark:text-slate-300">Image URL *</label>
-                <input
-                  type="text"
-                  required
-                  value={editingItem.imageUrl || ''}
-                  onChange={(e) => setEditingItem({ ...editingItem, imageUrl: e.target.value })}
-                  className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
-                />
-              </div>
+              <ImageUploadInput
+                label="Foto Galeri"
+                required
+                value={editingItem.imageUrl || ''}
+                onChange={(val) => setEditingItem({ ...editingItem, imageUrl: val })}
+                placeholder="Pilih file dari komputer atau tempelkan URL..."
+                helperText="Upload gambar dokumentasi atau kegiatan dari komputer Anda (PNG/JPG)."
+              />
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
