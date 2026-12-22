@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
 
-Sitemap: https://titanalfatah.com/sitemap.xml
+Sitemap: https://titanalfatah.my.id/sitemap.xml
