@@ -189,8 +189,9 @@ export const FirestoreService = {
       if (category && category !== 'All') {
         query = query.where('category', '==', category);
       }
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Project));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Project));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
 
     let items = memoryStore.projects;
@@ -265,8 +266,9 @@ export const FirestoreService = {
     if (firebaseAdmin.db) {
       let query = firebaseAdmin.db.collection('experiences') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Experience));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Experience));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
     let items = memoryStore.experiences;
     if (onlyPublished) items = items.filter((e) => e.isPublished);
@@ -324,8 +326,9 @@ export const FirestoreService = {
     if (firebaseAdmin.db) {
       let query = firebaseAdmin.db.collection('organizations') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Organization));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Organization));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
     let items = memoryStore.organizations;
     if (onlyPublished) items = items.filter((o) => o.isPublished);
@@ -383,8 +386,9 @@ export const FirestoreService = {
     if (firebaseAdmin.db) {
       let query = firebaseAdmin.db.collection('certificates') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Certificate));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Certificate));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
     let items = memoryStore.certificates;
     if (onlyPublished) items = items.filter((c) => c.isPublished);
@@ -442,8 +446,9 @@ export const FirestoreService = {
     if (firebaseAdmin.db) {
       let query = firebaseAdmin.db.collection('achievements') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Achievement));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Achievement));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
     let items = memoryStore.achievements;
     if (onlyPublished) items = items.filter((a) => a.isPublished);
@@ -502,8 +507,9 @@ export const FirestoreService = {
       let query = firebaseAdmin.db.collection('articles') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
       if (category && category !== 'All') query = query.where('category', '==', category);
-      const snapshot = await query.orderBy('createdAt', 'desc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Article));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Article));
+      return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
     }
     let items = memoryStore.articles;
     if (onlyPublished) items = items.filter((a) => a.isPublished);
@@ -576,8 +582,9 @@ export const FirestoreService = {
       let query = firebaseAdmin.db.collection('gallery') as FirebaseFirestore.Query;
       if (onlyPublished) query = query.where('isPublished', '==', true);
       if (category && category !== 'All') query = query.where('category', '==', category);
-      const snapshot = await query.orderBy('order', 'asc').get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as GalleryItem));
+      const snapshot = await query.get();
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as GalleryItem));
+      return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     }
     let items = memoryStore.gallery;
     if (onlyPublished) items = items.filter((g) => g.isPublished);
@@ -637,9 +644,9 @@ export const FirestoreService = {
       const snapshot = await firebaseAdmin.db
         .collection('messages')
         .where('isArchived', '==', isArchived)
-        .orderBy('createdAt', 'desc')
         .get();
-      return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as ContactMessage));
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as ContactMessage));
+      return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
     }
     return memoryStore.messages.filter((m) => m.isArchived === isArchived);
   },

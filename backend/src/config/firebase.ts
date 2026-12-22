@@ -5,6 +5,10 @@ import fs from 'fs';
 let isInitialized = false;
 
 export function initializeFirebaseAdmin(): { db: FirebaseFirestore.Firestore | null; auth: admin.auth.Auth | null; storage: admin.storage.Storage | null } {
+  if (process.env.NODE_ENV === 'test' || process.env.NODE_TEST_CONTEXT) {
+    return { db: null, auth: null, storage: null };
+  }
+
   if (isInitialized && admin.apps.length > 0) {
     return {
       db: admin.firestore(),
