@@ -3,7 +3,7 @@ import {
   User, 
   signInWithEmailAndPassword, 
   signOut as fbSignOut, 
-  onAuthStateChanged,
+  onIdTokenChanged,
   getIdToken
 } from 'firebase/auth';
 import { auth } from '../services/firebase.js';
@@ -33,23 +33,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     // Check local bypass token for offline dev test
     const localToken = localStorage.getItem('titan_admin_token');
-    if (localToken === 'dev-admin-bypass-token') {
+    if (import.meta.env.DEV && localToken === 'dev-admin-bypass-token') {
       setIsAdmin(true);
       setApiAuthToken(localToken);
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    const unsubscribe = onIdTokenChanged(auth, async (currentUser) => {
       setUser(currentUser);
       if (currentUser) {
         try {
-          const token = await getIdToken(currentUser, true);
+          const token = await getIdToken(currentUser);
           setApiAuthToken(token);
           localStorage.setItem('titan_admin_token', token);
           setIsAdmin(true);
         } catch {
           setIsAdmin(false);
         }
-      } else if (localStorage.getItem('titan_admin_token') !== 'dev-admin-bypass-token') {
+      } else if (!(import.meta.env.DEV && localStorage.getItem('titan_admin_token') === 'dev-admin-bypass-token')) {
         setApiAuthToken(null);
         localStorage.removeItem('titan_admin_token');
         setIsAdmin(false);
@@ -69,7 +69,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsAdmin(true);
     } catch (err: any) {
       // Fallback dev demo login if firebase client config isn't registered yet
-      if (email === 'admin@titanalfatah.com' && pass === 'TitanAdmin2024!') {
+      if (import.meta.env.DEV && email === 'admin@titanalfatah.com' && pass === 'TitanAdmin2024!') {
         const demoToken = 'dev-admin-bypass-token';
         setApiAuthToken(demoToken);
         localStorage.setItem('titan_admin_token', demoToken);

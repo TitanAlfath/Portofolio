@@ -4,8 +4,10 @@ import {
   projectSchema, 
   contactMessageSchema, 
   experienceSchema, 
-  certificateSchema 
+  certificateSchema,
+  profileSettingsSchema 
 } from '../src/validators/schemas.js';
+import { computeHeroStats } from '../../frontend/src/utils/portfolioStats.js';
 
 describe('Backend Zod Validation Schemas', () => {
   it('should validate valid project payload successfully', () => {
@@ -82,5 +84,103 @@ describe('Backend Zod Validation Schemas', () => {
     const parsed = experienceSchema.parse(validExp);
     assert.equal(parsed.role, 'Staff Engineer');
     assert.equal(parsed.isCurrent, false);
+  });
+
+  it('should validate profileSettingsSchema with heroQuote and heroStats', () => {
+    const payload = {
+      fullName: 'Titan Alfatah',
+      title: 'Software Architect',
+      bioHeadline: 'Building scalable distributed cloud systems.',
+      heroQuote: 'Crafted with precision.',
+      heroStats: {
+        mode: 'auto',
+        yearsExperience: '3+',
+        projectsCompleted: '40+',
+        happyClients: '20+',
+      },
+      aboutParagraphs: ['Engineering scalable solutions.'],
+      education: [],
+      technicalSkills: {
+        languages: ['TypeScript'],
+        frameworks: ['React'],
+        cloudAndDevOps: ['GCP'],
+        architectureAndDatabases: ['PostgreSQL'],
+        toolsAndMethods: ['Git'],
+      },
+      interests: ['Cloud'],
+      socialLinks: {},
+      maintenanceMode: false,
+    };
+
+    const parsed = profileSettingsSchema.parse(payload);
+    assert.equal(parsed.heroQuote, 'Crafted with precision.');
+    assert.equal(parsed.heroStats?.mode, 'auto');
+    assert.equal(parsed.heroStats?.happyClients, '20+');
+  });
+});
+
+describe('Hero Stats Auto-Calculation', () => {
+  const baseProfile = {
+    fullName: 'Titan Alfatah',
+    title: 'Software Architect',
+    bioHeadline: 'Bio',
+    aboutParagraphs: ['About'],
+    education: [],
+    technicalSkills: {
+      languages: [],
+      frameworks: [],
+      cloudAndDevOps: [],
+      architectureAndDatabases: [],
+      toolsAndMethods: [],
+    },
+    interests: [],
+    socialLinks: {},
+    maintenanceMode: false,
+    heroStats: {
+      mode: 'auto' as const,
+      yearsExperience: '',
+      projectsCompleted: '',
+      happyClients: '10+',
+    },
+  };
+
+  it('computes years experience (merging overlaps), completed projects, and unique clients automatically', () => {
+    const now = new Date('2026-12-15T00:00:00Z');
+    const experiences: any[] = [
+      { startDate: '2023-01', endDate: '2025-01', isCurrent: false, isPublished: true },
+      { startDate: '2024-06', endDate: '', isCurrent: true, isPublished: true },
+    ];
+    const projects: any[] = [
+      { status: 'Production', isPublished: true, clientName: 'Acme Corp' },
+      { status: 'Archived', isPublished: true, clientName: 'Beta Ltd' },
+      { status: 'Production', isPublished: true, clientName: 'acme corp' },
+      { status: 'In Development', isPublished: true, clientName: 'Gamma Inc' },
+      { status: 'Production', isPublished: false, clientName: 'Hidden Client' },
+    ];
+
+    const stats = computeHeroStats(baseProfile, projects, experiences, now);
+    // 2023-01..2026-12 inclusive = 48 months = 4+ years
+    assert.equal(stats.rawExperienceMonths, 48);
+    assert.equal(stats.yearsExperience, '4+');
+    // 3 published projects not In Development
+    assert.equal(stats.projectsCompleted, '3+');
+    // Unique clients across published projects: Acme Corp, Beta Ltd, Gamma Inc -> 3
+    assert.equal(stats.happyClients, '3+');
+  });
+
+  it('respects manual mode overrides when configured', () => {
+    const profileManual = {
+      ...baseProfile,
+      heroStats: {
+        mode: 'manual' as const,
+        yearsExperience: '5+',
+        projectsCompleted: '50+',
+        happyClients: '25+',
+      },
+    };
+    const stats = computeHeroStats(profileManual, [], []);
+    assert.equal(stats.yearsExperience, '5+');
+    assert.equal(stats.projectsCompleted, '50+');
+    assert.equal(stats.happyClients, '25+');
   });
 });

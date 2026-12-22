@@ -2,8 +2,11 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
+import path from 'path';
+import fs from 'fs';
 import publicRoutes from './routes/public.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import { firebaseAdmin } from './config/firebase.js';
 import { globalLimiter } from './middleware/rateLimiter.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -11,6 +14,9 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Trust reverse proxy (Vercel / Nginx) for accurate IP rate-limiting
+app.set('trust proxy', 1);
 
 // Security Middleware: Helmet with strict Content-Security-Policy & HSTS
 app.use(
@@ -21,8 +27,14 @@ app.use(
         scriptSrc: ["'self'", "'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
-        imgSrc: ["'self'", "data:", "https://images.unsplash.com", "https://*.googleusercontent.com", "https://firebasestorage.googleapis.com"],
-        connectSrc: ["'self'", "https://*.firebaseio.com", "https://*.googleapis.com"],
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+        connectSrc: [
+          "'self'",
+          "https://*.firebaseio.com",
+          "https://*.googleapis.com",
+          "https://identitytoolkit.googleapis.com",
+          "https://securetoken.googleapis.com",
+        ],
       },
     },
     crossOriginEmbedderPolicy: false,
@@ -30,9 +42,17 @@ app.use(
 );
 
 // CORS Allowlist
-const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
+const envOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
   : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
+const dynamicOrigins = [
+  process.env.FRONTEND_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '',
+].filter(Boolean) as string[];
+
+const allowedOrigins = Array.from(new Set([...envOrigins, ...dynamicOrigins]));
 
 app.use(
   cors({
@@ -64,12 +84,31 @@ app.get('/api/v1/health', (_req, res) => {
     timestamp: new Date().toISOString(),
     service: 'Titan Alfatah Portfolio Platform API',
     version: '1.0.0',
+    storageMode: firebaseAdmin.db ? 'firestore' : 'local-fallback',
   });
 });
 
 // Mount Routes
 app.use('/api/v1', publicRoutes);
 app.use('/api/v1/admin', adminRoutes);
+
+// Serve built frontend static bundle when running outside Vercel serverless mode
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'test' && !process.env.NODE_TEST_CONTEXT) {
+  const candidateDistPaths = [
+    path.resolve(process.cwd(), '../frontend/dist'),
+    path.resolve(process.cwd(), 'frontend/dist'),
+    typeof __dirname !== 'undefined' ? path.resolve(__dirname, '../../../frontend/dist') : '',
+    typeof __dirname !== 'undefined' ? path.resolve(__dirname, '../../frontend/dist') : '',
+  ].filter(Boolean);
+  const frontendDist = candidateDistPaths.find((p) => fs.existsSync(path.join(p, 'index.html')));
+  if (frontendDist) {
+    app.use(express.static(frontendDist));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) return next();
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
+}
 
 // Centralized Secure Error Handler
 app.use(errorHandler);

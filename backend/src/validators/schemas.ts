@@ -16,6 +16,7 @@ export const projectSchema = z.object({
   galleryUrls: z.array(z.string()).default([]),
   demoUrl: z.string().url('Invalid demo URL').optional().or(z.literal('')),
   githubUrl: z.string().url('Invalid GitHub URL').optional().or(z.literal('')),
+  clientName: z.string().optional().or(z.literal('')),
 });
 
 export const experienceSchema = z.object({
@@ -110,6 +111,13 @@ export const profileSettingsSchema = z.object({
   fullName: z.string().min(2),
   title: z.string().min(2),
   bioHeadline: z.string().min(5),
+  heroQuote: z.string().optional().default('Turning ideas into powerful digital experiences.'),
+  heroStats: z.object({
+    mode: z.enum(['auto', 'manual']).default('auto'),
+    yearsExperience: z.string().optional().default(''),
+    projectsCompleted: z.string().optional().default(''),
+    happyClients: z.string().optional().default(''),
+  }).optional(),
   aboutParagraphs: z.array(z.string()).min(1),
   education: z.array(z.object({
     institution: z.string(),

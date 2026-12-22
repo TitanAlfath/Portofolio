@@ -44,6 +44,7 @@ export const AdminProjectsPage: React.FC = () => {
       galleryUrls: [],
       demoUrl: '',
       githubUrl: '',
+      clientName: '',
     });
     setIsModalOpen(true);
   };
@@ -261,6 +262,17 @@ export const AdminProjectsPage: React.FC = () => {
                 placeholder="Pilih file dari komputer atau tempelkan URL..."
                 helperText="Upload gambar dari komputer Anda (PNG/JPG) atau masukkan URL web."
               />
+
+              <div className="space-y-1">
+                <label className="text-slate-700 dark:text-slate-300">Nama Klien / Mitra (Opsional — untuk hitung Happy Clients otomatis)</label>
+                <input
+                  type="text"
+                  placeholder="Contoh: PT Teknologi Nusantara"
+                  value={editingProject.clientName || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, clientName: e.target.value })}
+                  className="w-full p-2 rounded border border-slate-200 dark:border-slate-800 bg-transparent"
+                />
+              </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">

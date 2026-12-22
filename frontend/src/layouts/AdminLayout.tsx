@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -18,6 +18,7 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
+import { api } from '../services/api.js';
 
 const ADMIN_NAV = [
   { label: 'Overview', path: '/admin', icon: LayoutDashboard },
@@ -37,6 +38,15 @@ export const AdminLayout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [apiConnected, setApiConnected] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    api.getHealth()
+      .then(() => { if (active) setApiConnected(true); })
+      .catch(() => { if (active) setApiConnected(false); });
+    return () => { active = false; };
+  }, []);
 
   // Redirect to login if unauthenticated
   if (!isAdmin) {
@@ -84,9 +94,24 @@ export const AdminLayout: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="font-bold text-sm tracking-tight text-white">TITAN CMS</h1>
-                <p className="text-[11px] font-mono text-neutral-400">Content Control Center</p>
+                <p className="text-[11px] font-mono text-neutral-400">
+                  {apiConnected === true
+                    ? 'Backend API Connected'
+                    : apiConnected === false
+                      ? 'Backend Offline'
+                      : 'Checking API...'}
+                </p>
               </div>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Admin Active" />
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  apiConnected === true
+                    ? 'bg-emerald-500 animate-pulse'
+                    : apiConnected === false
+                      ? 'bg-rose-500'
+                      : 'bg-amber-400 animate-pulse'
+                }`}
+                title={apiConnected === true ? 'Backend Connected' : 'Backend Status'}
+              />
             </div>
           </div>
 

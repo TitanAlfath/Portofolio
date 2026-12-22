@@ -3,16 +3,19 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Plus, Terminal, Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
-import { Project, UserProfile } from '../types/index.js';
+import { Experience, Project, UserProfile } from '../types/index.js';
 import { PillButton } from '../components/common/PillButton.js';
 import { NAV_ITEMS } from '../components/common/Navbar.js';
 import { MarqueeTicker } from '../components/common/MarqueeTicker.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { DEFAULT_FALLBACK_PROFILE } from '../services/api.js';
+import { computeHeroStats, DEFAULT_HERO_QUOTE } from '../utils/portfolioStats.js';
 
 export const HomePage: React.FC = () => {
   const location = useLocation();
   const [projects, setProjects] = useState<Project[]>([]);
+  const [allProjects, setAllProjects] = useState<Project[]>([]);
+  const [experiences, setExperiences] = useState<Experience[]>([]);
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_FALLBACK_PROFILE);
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,12 +24,12 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     async function loadData() {
       try {
-        const [projectsData, profileData] = await Promise.all([
-          api.getProjects(),
-          api.getProfile(),
-        ]);
-        setProjects(Array.isArray(projectsData) ? projectsData.slice(0, 3) : []);
-        setProfile(profileData);
+        const overview = await api.getOverview();
+        const validProjects = Array.isArray(overview.projects) ? overview.projects : [];
+        setAllProjects(validProjects);
+        setProjects(validProjects.slice(0, 3));
+        setExperiences(Array.isArray(overview.experiences) ? overview.experiences : []);
+        setProfile(overview.profile);
       } catch (err) {
         console.error('Failed to load home data:', err);
       } finally {
@@ -37,6 +40,8 @@ export const HomePage: React.FC = () => {
   }, []);
 
   const userProfile = profile && typeof profile === 'object' && profile.fullName ? profile : DEFAULT_FALLBACK_PROFILE;
+  const heroStats = computeHeroStats(userProfile, allProjects, experiences);
+  const heroQuote = userProfile.heroQuote?.trim() || DEFAULT_HERO_QUOTE;
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -243,7 +248,7 @@ export const HomePage: React.FC = () => {
                   ✦
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-snug font-sans">
-                  Turning ideas into powerful digital experiences.
+                  {heroQuote}
                 </p>
               </div>
 
@@ -251,7 +256,7 @@ export const HomePage: React.FC = () => {
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:flex lg:flex-col lg:space-y-4 pt-4 border-t border-white/10 w-full lg:max-w-[220px]">
                 <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4">
                   <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
-                    3+
+                    {heroStats.yearsExperience}
                   </span>
                   <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
                     YEARS<br className="hidden sm:inline" /> EXPERIENCE
@@ -260,7 +265,7 @@ export const HomePage: React.FC = () => {
 
                 <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4 border-l lg:border-l-0 lg:border-t border-white/10 pl-2 lg:pl-0 lg:pt-4">
                   <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
-                    40+
+                    {heroStats.projectsCompleted}
                   </span>
                   <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
                     PROJECTS<br className="hidden sm:inline" /> COMPLETED
@@ -269,7 +274,7 @@ export const HomePage: React.FC = () => {
 
                 <div className="flex flex-col lg:flex-row items-start lg:items-baseline justify-between gap-1 lg:gap-4 border-l lg:border-l-0 lg:border-t border-white/10 pl-2 lg:pl-0 lg:pt-4">
                   <span className="text-2xl sm:text-3xl lg:text-4xl font-black text-orange-500 font-mono tracking-tight">
-                    20+
+                    {heroStats.happyClients}
                   </span>
                   <span className="text-[9px] sm:text-[10px] lg:text-xs font-mono uppercase text-neutral-400 lg:text-right leading-tight">
                     HAPPY<br className="hidden sm:inline" /> CLIENTS

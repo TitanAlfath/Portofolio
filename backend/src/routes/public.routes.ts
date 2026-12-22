@@ -4,6 +4,7 @@ import { contactFormLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 
+router.get('/overview', PublicController.getOverview);
 router.get('/profile', PublicController.getProfile);
 router.get('/projects', PublicController.getProjects);
 router.get('/projects/:slug', PublicController.getProjectBySlug);

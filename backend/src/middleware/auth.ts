@@ -1,5 +1,4 @@
 import { Request, Response, NextFunction } from 'express';
-import admin from 'firebase-admin';
 import { firebaseAdmin } from '../config/firebase.js';
 
 export interface AuthenticatedRequest extends Request {
@@ -32,8 +31,8 @@ export async function requireAuth(req: AuthenticatedRequest, res: Response, next
 
   // Jika Firebase Admin belum terhubung credential asli di local dev tanpa file json
   if (!firebaseAdmin.auth) {
-    // Mode demonstrasi / dev fallback jika file credential belum diinput oleh user
-    if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test' || !process.env.NODE_ENV) {
+    // Mode demonstrasi / dev fallback hanya aktif di lokal (bukan Vercel production)
+    if (!process.env.VERCEL && (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test' || !process.env.NODE_ENV)) {
       if (idToken === 'dev-admin-bypass-token') {
         req.user = {
           uid: 'dev-admin-titan-uid',
@@ -47,7 +46,7 @@ export async function requireAuth(req: AuthenticatedRequest, res: Response, next
       try {
         const parts = idToken.split('.');
         if (parts.length === 3) {
-          const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
+          const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
           req.user = {
             uid: payload.user_id || payload.sub || 'firebase-admin-uid',
             email: payload.email || 'admin@titanalfatah.com',

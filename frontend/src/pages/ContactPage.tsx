@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { api } from '../services/api.js';
+import { api, DEFAULT_FALLBACK_PROFILE } from '../services/api.js';
 import { SectionHeading } from '../components/common/SectionHeading.js';
 
 export const ContactPage: React.FC = () => {
+  const [contactEmail, setContactEmail] = useState(DEFAULT_FALLBACK_PROFILE.socialLinks.email || 'contact@titanalfatah.com');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,6 +16,14 @@ export const ContactPage: React.FC = () => {
 
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  useEffect(() => {
+    api.getProfile().then((profile) => {
+      if (profile?.socialLinks?.email) {
+        setContactEmail(profile.socialLinks.email);
+      }
+    }).catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,10 +73,10 @@ export const ContactPage: React.FC = () => {
               Direct Contact
             </span>
             <a
-              href="mailto:contact@titanalfatah.com"
+              href={`mailto:${contactEmail}`}
               className="text-sm font-bold text-white hover:text-orange-400 transition-colors"
             >
-              contact@titanalfatah.com
+              {contactEmail}
             </a>
           </div>
           <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">

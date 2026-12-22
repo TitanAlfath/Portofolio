@@ -15,6 +15,7 @@ export interface Project {
   galleryUrls: string[];
   demoUrl?: string;
   githubUrl?: string;
+  clientName?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -131,10 +132,19 @@ export interface ContactMessage {
   createdAt?: string;
 }
 
+export interface HeroStatsConfig {
+  mode: 'auto' | 'manual';
+  yearsExperience?: string;
+  projectsCompleted?: string;
+  happyClients?: string;
+}
+
 export interface UserProfile {
   fullName: string;
   title: string;
   bioHeadline: string;
+  heroQuote?: string;
+  heroStats?: HeroStatsConfig;
   aboutParagraphs: string[];
   education: Array<{
     institution: string;

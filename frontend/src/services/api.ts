@@ -1,4 +1,4 @@
-import { UserProfile } from '../types/index.js';
+import { Experience, Project, UserProfile } from '../types/index.js';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
@@ -16,6 +16,13 @@ export const DEFAULT_FALLBACK_PROFILE: UserProfile = {
   fullName: "Titan Alfatah",
   title: "Software Architect & Full-Stack Engineer",
   bioHeadline: "Membangun sistem software berskala tinggi, arsitektur cloud terdistribusi, dan aplikasi web modern.",
+  heroQuote: "Turning ideas into powerful digital experiences.",
+  heroStats: {
+    mode: "auto",
+    yearsExperience: "",
+    projectsCompleted: "",
+    happyClients: "",
+  },
   aboutParagraphs: [
     "Saya adalah seorang software engineer dan tech enthusiast dengan dedikasi mendalam pada perancangan sistem software yang tangguh, efisien, dan berskala tinggi.",
     "Fokus utama saya terletak pada arsitektur full-stack modern, distributed systems, dan kehandalan infrastruktur cloud."
@@ -72,7 +79,39 @@ async function request<T = any>(endpoint: string, options: RequestInit = {}): Pr
 }
 
 export const api = {
+  // System
+  getHealth: () => request<{ status: string; service: string; version: string }>('/health'),
+
   // Public
+  getOverview: async (): Promise<{ profile: UserProfile; projects: Project[]; experiences: Experience[] }> => {
+    try {
+      const data = await request<{ profile: UserProfile; projects: Project[]; experiences: Experience[] }>('/overview');
+      if (data && typeof data === 'object') {
+        if (data.profile) localStorage.setItem('titan_profile_cache', JSON.stringify(data.profile));
+        if (Array.isArray(data.projects)) localStorage.setItem('titan_projects_cache', JSON.stringify(data.projects));
+        if (Array.isArray(data.experiences)) localStorage.setItem('titan_experiences_cache', JSON.stringify(data.experiences));
+        return {
+          profile: data.profile || DEFAULT_FALLBACK_PROFILE,
+          projects: Array.isArray(data.projects) ? data.projects : [],
+          experiences: Array.isArray(data.experiences) ? data.experiences : [],
+        };
+      }
+    } catch {
+      console.warn('API /overview failed, falling back to individual endpoints/cache');
+    }
+
+    const [profile, projects, experiences] = await Promise.all([
+      api.getProfile(),
+      api.getProjects(),
+      api.getExperiences(),
+    ]);
+    return {
+      profile,
+      projects: Array.isArray(projects) ? projects : [],
+      experiences: Array.isArray(experiences) ? experiences : [],
+    };
+  },
+
   getProfile: async (): Promise<UserProfile> => {
     const cached = localStorage.getItem('titan_profile_cache');
     let cachedProfile: UserProfile | null = null;
@@ -105,7 +144,7 @@ export const api = {
       if (search) params.append('search', search);
       const res = await request(`/projects?${params.toString()}`);
       if (Array.isArray(res)) {
-        if (res.length > 0) {
+        if (!category && !search) {
           localStorage.setItem('titan_projects_cache', JSON.stringify(res));
         }
         return res;
@@ -124,7 +163,25 @@ export const api = {
   },
 
   getProjectBySlug: (slug: string) => request(`/projects/${slug}`).catch(() => null),
-  getExperiences: () => request('/experiences').catch(() => []),
+  getExperiences: async () => {
+    try {
+      const res = await request('/experiences');
+      if (Array.isArray(res)) {
+        localStorage.setItem('titan_experiences_cache', JSON.stringify(res));
+        return res;
+      }
+    } catch {
+      console.warn('API /experiences failed, checking local cache');
+    }
+
+    const cached = localStorage.getItem('titan_experiences_cache');
+    if (cached) {
+      try {
+        return JSON.parse(cached);
+      } catch {}
+    }
+    return [];
+  },
   getOrganizations: () => request('/organizations').catch(() => []),
   getCertificates: () => request('/certificates').catch(() => []),
   getAchievements: () => request('/achievements').catch(() => []),
@@ -158,55 +215,53 @@ export const api = {
   })),
   getAuditLogs: () => request('/admin/audit-logs').catch(() => []),
 
-  updateProfile: async (data: UserProfile) => {
-    // Always persist to local cache first so UI responds immediately
-    localStorage.setItem('titan_profile_cache', JSON.stringify(data));
-    try {
-      return await request('/admin/profile', { method: 'PUT', body: JSON.stringify(data) });
-    } catch (err) {
-      console.warn('Backend update failed, saved locally:', err);
-      return data;
-    }
+  updateProfile: async (data: UserProfile): Promise<UserProfile> => {
+    const updated = await request<UserProfile>('/admin/profile', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+    localStorage.setItem('titan_profile_cache', JSON.stringify(updated || data));
+    return updated || data;
   },
 
   // Admin CRUD - Projects
-  getAdminProjects: () => request('/admin/projects').catch(() => []),
+  getAdminProjects: () => request('/admin/projects'),
   createProject: (data: any) => request('/admin/projects', { method: 'POST', body: JSON.stringify(data) }),
   updateProject: (id: string, data: any) => request(`/admin/projects/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteProject: (id: string) => request(`/admin/projects/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Experiences
-  getAdminExperiences: () => request('/admin/experiences').catch(() => []),
+  getAdminExperiences: () => request('/admin/experiences'),
   createExperience: (data: any) => request('/admin/experiences', { method: 'POST', body: JSON.stringify(data) }),
   updateExperience: (id: string, data: any) => request(`/admin/experiences/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteExperience: (id: string) => request(`/admin/experiences/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Organizations
-  getAdminOrganizations: () => request('/admin/organizations').catch(() => []),
+  getAdminOrganizations: () => request('/admin/organizations'),
   createOrganization: (data: any) => request('/admin/organizations', { method: 'POST', body: JSON.stringify(data) }),
   updateOrganization: (id: string, data: any) => request(`/admin/organizations/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteOrganization: (id: string) => request(`/admin/organizations/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Certificates
-  getAdminCertificates: () => request('/admin/certificates').catch(() => []),
+  getAdminCertificates: () => request('/admin/certificates'),
   createCertificate: (data: any) => request('/admin/certificates', { method: 'POST', body: JSON.stringify(data) }),
   updateCertificate: (id: string, data: any) => request(`/admin/certificates/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteCertificate: (id: string) => request(`/admin/certificates/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Achievements
-  getAdminAchievements: () => request('/admin/achievements').catch(() => []),
+  getAdminAchievements: () => request('/admin/achievements'),
   createAchievement: (data: any) => request('/admin/achievements', { method: 'POST', body: JSON.stringify(data) }),
   updateAchievement: (id: string, data: any) => request(`/admin/achievements/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteAchievement: (id: string) => request(`/admin/achievements/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Articles
-  getAdminArticles: () => request('/admin/articles').catch(() => []),
+  getAdminArticles: () => request('/admin/articles'),
   createArticle: (data: any) => request('/admin/articles', { method: 'POST', body: JSON.stringify(data) }),
   updateArticle: (id: string, data: any) => request(`/admin/articles/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteArticle: (id: string) => request(`/admin/articles/${id}`, { method: 'DELETE' }),
 
   // Admin CRUD - Gallery
-  getAdminGallery: () => request('/admin/gallery').catch(() => []),
+  getAdminGallery: () => request('/admin/gallery'),
   createGalleryItem: (data: any) => request('/admin/gallery', { method: 'POST', body: JSON.stringify(data) }),
   updateGalleryItem: (id: string, data: any) => request(`/admin/gallery/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteGalleryItem: (id: string) => request(`/admin/gallery/${id}`, { method: 'DELETE' }),
@@ -215,7 +270,7 @@ export const api = {
   getAdminMessages: (archived?: boolean) => {
     const params = new URLSearchParams();
     if (archived !== undefined) params.append('archived', String(archived));
-    return request(`/admin/messages?${params.toString()}`).catch(() => []);
+    return request(`/admin/messages?${params.toString()}`);
   },
   markMessageRead: (id: string, isRead?: boolean) => request(`/admin/messages/${id}/read`, { method: 'PATCH', body: JSON.stringify({ isRead }) }),
   archiveMessage: (id: string, isArchived?: boolean) => request(`/admin/messages/${id}/archive`, { method: 'PATCH', body: JSON.stringify({ isArchived }) }),

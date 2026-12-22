@@ -3,6 +3,22 @@ import { FirestoreService } from '../services/firestore.service.js';
 import { contactMessageSchema } from '../validators/schemas.js';
 
 export const PublicController = {
+  async getOverview(_req: Request, res: Response, next: NextFunction) {
+    try {
+      const [profile, projects, experiences] = await Promise.all([
+        FirestoreService.getProfile(),
+        FirestoreService.getProjects(true),
+        FirestoreService.getExperiences(true),
+      ]);
+      res.json({
+        success: true,
+        data: { profile, projects, experiences },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+
   async getProfile(_req: Request, res: Response, next: NextFunction) {
     try {
       const profile = await FirestoreService.getProfile();

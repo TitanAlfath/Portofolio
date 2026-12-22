@@ -57,6 +57,7 @@ describe('In-Process End-to-End API Test Suite', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.status, 'ok');
     assert.equal(res.body.service, 'Titan Alfatah Portfolio Platform API');
+    assert.ok(res.body.storageMode === 'firestore' || res.body.storageMode === 'local-fallback');
   });
 
   it('GET /api/v1/profile should return Titan Alfatah profile data', async () => {
@@ -67,12 +68,65 @@ describe('In-Process End-to-End API Test Suite', () => {
     assert.ok(res.body.data.technicalSkills.languages.includes('TypeScript'));
   });
 
-  it('GET /api/v1/projects should return published projects', async () => {
+  it('GET /api/v1/overview should return profile, projects, and experiences', async () => {
+    const res = await dispatchRequest('GET', '/api/v1/overview');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.profile.fullName, 'Titan Alfatah');
+    assert.ok(Array.isArray(res.body.data.projects));
+    assert.ok(Array.isArray(res.body.data.experiences));
+  });
+
+  it('Admin CRUD + Public GET /api/v1/projects + overview integration flow works end-to-end', async () => {
+    const created = await dispatchRequest(
+      'POST',
+      '/api/v1/admin/projects',
+      {
+        title: 'Integrated Cloud Mesh',
+        slug: 'integrated-cloud-mesh',
+        summary: 'End-to-end verified cloud architecture project.',
+        problemStatement: 'Cross-service latency and fragmented telemetry across clusters.',
+        solutionOverview: 'Unified control plane with deterministic routing and observability.',
+        technologies: ['TypeScript', 'Node.js', 'React'],
+        category: 'Cloud & DevOps',
+        status: 'Production',
+        isFeatured: true,
+        isPublished: true,
+        order: 1,
+        thumbnailUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31',
+        galleryUrls: [],
+        clientName: 'Acme Corp',
+      },
+      { 'Authorization': 'Bearer dev-admin-bypass-token' }
+    );
+    assert.equal(created.status, 201);
+    assert.equal(created.body.success, true);
+    const createdId = created.body.data.id;
+    assert.ok(createdId);
+
     const res = await dispatchRequest('GET', '/api/v1/projects');
     assert.equal(res.status, 200);
     assert.equal(res.body.success, true);
     assert.ok(Array.isArray(res.body.data));
-    assert.ok(res.body.data.length >= 1);
+    assert.ok(res.body.data.some((p: any) => p.id === createdId && p.clientName === 'Acme Corp'));
+
+    const stats = await dispatchRequest(
+      'GET',
+      '/api/v1/admin/dashboard/stats',
+      undefined,
+      { 'Authorization': 'Bearer dev-admin-bypass-token' }
+    );
+    assert.equal(stats.status, 200);
+    assert.equal(stats.body.success, true);
+    assert.ok(stats.body.data.totalProjects >= 1);
+
+    const deleted = await dispatchRequest(
+      'DELETE',
+      `/api/v1/admin/projects/${createdId}`,
+      undefined,
+      { 'Authorization': 'Bearer dev-admin-bypass-token' }
+    );
+    assert.equal(deleted.status, 200);
   });
 
   it('POST /api/v1/contact should validate and store valid inquiry', async () => {
@@ -106,6 +160,6 @@ describe('In-Process End-to-End API Test Suite', () => {
     );
     assert.equal(res.status, 200);
     assert.equal(res.body.success, true);
-    assert.ok(res.body.data.totalProjects >= 1);
+    assert.equal(typeof res.body.data.totalProjects, 'number');
   });
 });

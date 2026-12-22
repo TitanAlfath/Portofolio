@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { firebaseAdmin } from '../config/firebase.js';
 import { 
   Project, 
@@ -17,6 +19,13 @@ const DEFAULT_PROFILE: UserProfile = {
   fullName: "Titan Alfatah",
   title: "Full-Stack Engineer & Software Architect",
   bioHeadline: "Membangun sistem terdistribusi berskala besar, arsitektur cloud berkinerja tinggi, dan pengalaman digital dengan presisi rekayasa.",
+  heroQuote: "Turning ideas into powerful digital experiences.",
+  heroStats: {
+    mode: "auto",
+    yearsExperience: "",
+    projectsCompleted: "",
+    happyClients: "",
+  },
   aboutParagraphs: [
     "Saya adalah seorang software engineer dan tech enthusiast dengan dedikasi mendalam pada perancangan sistem software yang tangguh, efisien, dan berskala tinggi. Fokus utama saya terletak pada arsitektur full-stack modern, distributed microservices, dan kehandalan infrastruktur cloud.",
     "Dalam perjalanan profesional dan akademik, saya telah memimpin tim pengembang, merancang fondasi arsitektur mission-critical, serta aktif berkontribusi dalam riset rekayasa perangkat lunak dan inisiatif organisasi teknologi.",
@@ -55,7 +64,25 @@ const DEFAULT_ACHIEVEMENTS: Achievement[] = [];
 const DEFAULT_ARTICLES: Article[] = [];
 const DEFAULT_GALLERY: GalleryItem[] = [];
 
-// In-Memory Data Store Fallback (Memastikan zero-downtime dan kemudahan pengujian jika Firebase belum di-provisioning)
+// In-Memory Data Store Fallback dengan persistensi file lokal (saat Firebase belum dikonfigurasi)
+const IS_TEST_ENV =
+  process.env.NODE_ENV === 'test' ||
+  Boolean(process.env.NODE_TEST_CONTEXT);
+const LOCAL_STORE_PATH = path.resolve(process.cwd(), 'data', 'local-store.json');
+
+interface StoreSnapshot {
+  profile: UserProfile;
+  projects: Project[];
+  experiences: Experience[];
+  organizations: Organization[];
+  certificates: Certificate[];
+  achievements: Achievement[];
+  articles: Article[];
+  gallery: GalleryItem[];
+  messages: ContactMessage[];
+  auditLogs: AuditLog[];
+}
+
 class MemoryStore {
   profile: UserProfile = { ...DEFAULT_PROFILE };
   projects: Project[] = [...DEFAULT_PROJECTS];
@@ -67,6 +94,54 @@ class MemoryStore {
   gallery: GalleryItem[] = [...DEFAULT_GALLERY];
   messages: ContactMessage[] = [];
   auditLogs: AuditLog[] = [];
+
+  constructor() {
+    this.loadFromDisk();
+  }
+
+  private loadFromDisk(): void {
+    if (IS_TEST_ENV || firebaseAdmin.db || process.env.VERCEL) return;
+    try {
+      if (!fs.existsSync(LOCAL_STORE_PATH)) return;
+      const raw = fs.readFileSync(LOCAL_STORE_PATH, 'utf8');
+      const parsed = JSON.parse(raw) as Partial<StoreSnapshot>;
+      if (parsed.profile) this.profile = { ...DEFAULT_PROFILE, ...parsed.profile };
+      if (Array.isArray(parsed.projects)) this.projects = parsed.projects;
+      if (Array.isArray(parsed.experiences)) this.experiences = parsed.experiences;
+      if (Array.isArray(parsed.organizations)) this.organizations = parsed.organizations;
+      if (Array.isArray(parsed.certificates)) this.certificates = parsed.certificates;
+      if (Array.isArray(parsed.achievements)) this.achievements = parsed.achievements;
+      if (Array.isArray(parsed.articles)) this.articles = parsed.articles;
+      if (Array.isArray(parsed.gallery)) this.gallery = parsed.gallery;
+      if (Array.isArray(parsed.messages)) this.messages = parsed.messages;
+      if (Array.isArray(parsed.auditLogs)) this.auditLogs = parsed.auditLogs;
+    } catch (err) {
+      console.warn('⚠️ Failed to load local store snapshot:', err);
+    }
+  }
+
+  persist(): void {
+    if (IS_TEST_ENV || firebaseAdmin.db || process.env.VERCEL) return;
+    try {
+      const dir = path.dirname(LOCAL_STORE_PATH);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      const snapshot: StoreSnapshot = {
+        profile: this.profile,
+        projects: this.projects,
+        experiences: this.experiences,
+        organizations: this.organizations,
+        certificates: this.certificates,
+        achievements: this.achievements,
+        articles: this.articles,
+        gallery: this.gallery,
+        messages: this.messages,
+        auditLogs: this.auditLogs,
+      };
+      fs.writeFileSync(LOCAL_STORE_PATH, JSON.stringify(snapshot, null, 2), 'utf8');
+    } catch (err) {
+      console.warn('⚠️ Failed to persist local store snapshot:', err);
+    }
+  }
 }
 
 const memoryStore = new MemoryStore();
@@ -89,8 +164,9 @@ export const FirestoreService = {
   },
 
   async updateProfile(data: Partial<UserProfile>, adminUid: string, adminEmail: string): Promise<UserProfile> {
+    const current = await this.getProfile();
     const updated: UserProfile = {
-      ...memoryStore.profile,
+      ...current,
       ...data,
       updatedAt: new Date().toISOString(),
     };
@@ -98,6 +174,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('settings').doc('global_profile').set(updated, { merge: true });
     }
     memoryStore.profile = updated;
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'SETTINGS_UPDATE', 'settings', 'global_profile', data);
     return updated;
   },
@@ -146,6 +223,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('projects').doc(id).set(newProj);
     }
     memoryStore.projects.push(newProj);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'projects', id, { title: newProj.title });
     return newProj;
   },
@@ -164,6 +242,7 @@ export const FirestoreService = {
     const index = memoryStore.projects.findIndex((p) => p.id === id);
     if (index === -1) return null;
     memoryStore.projects[index] = { ...memoryStore.projects[index], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'projects', id, data);
     return memoryStore.projects[index];
   },
@@ -175,6 +254,7 @@ export const FirestoreService = {
     const idx = memoryStore.projects.findIndex((p) => p.id === id);
     if (idx !== -1) {
       memoryStore.projects.splice(idx, 1);
+      memoryStore.persist();
     }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'projects', id);
     return true;
@@ -205,6 +285,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('experiences').doc(id).set(newExp);
     }
     memoryStore.experiences.push(newExp);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'experiences', id, { role: newExp.role });
     return newExp;
   },
@@ -220,6 +301,7 @@ export const FirestoreService = {
     const idx = memoryStore.experiences.findIndex((e) => e.id === id);
     if (idx === -1) return null;
     memoryStore.experiences[idx] = { ...memoryStore.experiences[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'experiences', id, data);
     return memoryStore.experiences[idx];
   },
@@ -229,7 +311,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('experiences').doc(id).delete();
     }
     const idx = memoryStore.experiences.findIndex((e) => e.id === id);
-    if (idx !== -1) memoryStore.experiences.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.experiences.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'experiences', id);
     return true;
   },
@@ -259,6 +344,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('organizations').doc(id).set(newOrg);
     }
     memoryStore.organizations.push(newOrg);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'organizations', id, { role: newOrg.role });
     return newOrg;
   },
@@ -274,6 +360,7 @@ export const FirestoreService = {
     const idx = memoryStore.organizations.findIndex((o) => o.id === id);
     if (idx === -1) return null;
     memoryStore.organizations[idx] = { ...memoryStore.organizations[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'organizations', id, data);
     return memoryStore.organizations[idx];
   },
@@ -283,7 +370,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('organizations').doc(id).delete();
     }
     const idx = memoryStore.organizations.findIndex((o) => o.id === id);
-    if (idx !== -1) memoryStore.organizations.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.organizations.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'organizations', id);
     return true;
   },
@@ -313,6 +403,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('certificates').doc(id).set(newCert);
     }
     memoryStore.certificates.push(newCert);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'certificates', id, { title: newCert.title });
     return newCert;
   },
@@ -328,6 +419,7 @@ export const FirestoreService = {
     const idx = memoryStore.certificates.findIndex((c) => c.id === id);
     if (idx === -1) return null;
     memoryStore.certificates[idx] = { ...memoryStore.certificates[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'certificates', id, data);
     return memoryStore.certificates[idx];
   },
@@ -337,7 +429,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('certificates').doc(id).delete();
     }
     const idx = memoryStore.certificates.findIndex((c) => c.id === id);
-    if (idx !== -1) memoryStore.certificates.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.certificates.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'certificates', id);
     return true;
   },
@@ -367,6 +462,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('achievements').doc(id).set(newAch);
     }
     memoryStore.achievements.push(newAch);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'achievements', id, { title: newAch.title });
     return newAch;
   },
@@ -382,6 +478,7 @@ export const FirestoreService = {
     const idx = memoryStore.achievements.findIndex((a) => a.id === id);
     if (idx === -1) return null;
     memoryStore.achievements[idx] = { ...memoryStore.achievements[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'achievements', id, data);
     return memoryStore.achievements[idx];
   },
@@ -391,7 +488,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('achievements').doc(id).delete();
     }
     const idx = memoryStore.achievements.findIndex((a) => a.id === id);
-    if (idx !== -1) memoryStore.achievements.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.achievements.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'achievements', id);
     return true;
   },
@@ -436,6 +536,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('articles').doc(id).set(newArt);
     }
     memoryStore.articles.push(newArt);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'articles', id, { title: newArt.title });
     return newArt;
   },
@@ -451,6 +552,7 @@ export const FirestoreService = {
     const idx = memoryStore.articles.findIndex((a) => a.id === id);
     if (idx === -1) return null;
     memoryStore.articles[idx] = { ...memoryStore.articles[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'articles', id, data);
     return memoryStore.articles[idx];
   },
@@ -460,7 +562,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('articles').doc(id).delete();
     }
     const idx = memoryStore.articles.findIndex((a) => a.id === id);
-    if (idx !== -1) memoryStore.articles.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.articles.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'articles', id);
     return true;
   },
@@ -492,6 +597,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('gallery').doc(id).set(newGal);
     }
     memoryStore.gallery.push(newGal);
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'CREATE', 'gallery', id, { title: newGal.title });
     return newGal;
   },
@@ -507,6 +613,7 @@ export const FirestoreService = {
     const idx = memoryStore.gallery.findIndex((g) => g.id === id);
     if (idx === -1) return null;
     memoryStore.gallery[idx] = { ...memoryStore.gallery[idx], ...data, updatedAt: now };
+    memoryStore.persist();
     await this.recordAuditLog(adminUid, adminEmail, 'UPDATE', 'gallery', id, data);
     return memoryStore.gallery[idx];
   },
@@ -516,7 +623,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('gallery').doc(id).delete();
     }
     const idx = memoryStore.gallery.findIndex((g) => g.id === id);
-    if (idx !== -1) memoryStore.gallery.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.gallery.splice(idx, 1);
+      memoryStore.persist();
+    }
     await this.recordAuditLog(adminUid, adminEmail, 'DELETE', 'gallery', id);
     return true;
   },
@@ -547,6 +657,7 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('messages').doc(id).set(newMsg);
     }
     memoryStore.messages.unshift(newMsg);
+    memoryStore.persist();
     return newMsg;
   },
 
@@ -555,7 +666,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('messages').doc(id).update({ isRead });
     }
     const msg = memoryStore.messages.find((m) => m.id === id);
-    if (msg) msg.isRead = isRead;
+    if (msg) {
+      msg.isRead = isRead;
+      memoryStore.persist();
+    }
     return true;
   },
 
@@ -564,7 +678,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('messages').doc(id).update({ isArchived });
     }
     const msg = memoryStore.messages.find((m) => m.id === id);
-    if (msg) msg.isArchived = isArchived;
+    if (msg) {
+      msg.isArchived = isArchived;
+      memoryStore.persist();
+    }
     return true;
   },
 
@@ -573,7 +690,10 @@ export const FirestoreService = {
       await firebaseAdmin.db.collection('messages').doc(id).delete();
     }
     const idx = memoryStore.messages.findIndex((m) => m.id === id);
-    if (idx !== -1) memoryStore.messages.splice(idx, 1);
+    if (idx !== -1) {
+      memoryStore.messages.splice(idx, 1);
+      memoryStore.persist();
+    }
     return true;
   },
 
@@ -594,6 +714,7 @@ export const FirestoreService = {
     }
     memoryStore.auditLogs.unshift(log);
     if (memoryStore.auditLogs.length > 200) memoryStore.auditLogs.pop();
+    memoryStore.persist();
   },
 
   async getAuditLogs(limit = 50): Promise<AuditLog[]> {
